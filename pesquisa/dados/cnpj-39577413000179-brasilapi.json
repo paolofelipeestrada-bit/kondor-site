@@ -1,0 +1,86 @@
+{
+  "uf": "RS",
+  "cep": "95915000",
+  "qsa": [
+    {
+      "pais": null,
+      "nome_socio": "CATIA KOLLING",
+      "codigo_pais": null,
+      "faixa_etaria": "Entre 41 a 50 anos",
+      "qualificacao_socio": "Sócio-Administrador",
+      "codigo_faixa_etaria": 5,
+      "data_entrada_sociedade": "2025-01-31",
+      "identificador_de_socio": 2,
+      "nome_representante_legal": "",
+      "codigo_qualificacao_socio": 49,
+      "qualificacao_representante_legal": "Não informada",
+      "codigo_qualificacao_representante_legal": 0
+    }
+  ],
+  "cnpj": "39577413000179",
+  "pais": null,
+  "email": null,
+  "porte": "MICRO EMPRESA",
+  "bairro": "CENTRO",
+  "numero": "485",
+  "ddd_fax": "",
+  "municipio": "SANTA CLARA DO SUL",
+  "logradouro": "CORONEL JOSE DIEL",
+  "cnae_fiscal": 7911200,
+  "codigo_pais": null,
+  "complemento": "SALA 01",
+  "codigo_porte": 1,
+  "razao_social": "CATIA KOLLING E SERVICOS LTDA",
+  "nome_fantasia": "KONDOR TURISMO",
+  "capital_social": 5000,
+  "ddd_telefone_1": "5198386240",
+  "ddd_telefone_2": "",
+  "opcao_pelo_mei": false,
+  "codigo_municipio": 6033,
+  "cnaes_secundarios": [
+    {
+      "codigo": 7912100,
+      "descricao": "Operadores turísticos"
+    },
+    {
+      "codigo": 7990200,
+      "descricao": "Serviços de reservas e outros serviços de turismo não especificados anteriormente"
+    },
+    {
+      "codigo": 8550302,
+      "descricao": "Atividades de apoio à educação, exceto caixas escolares"
+    },
+    {
+      "codigo": 8599699,
+      "descricao": "Outras atividades de ensino não especificadas anteriormente"
+    },
+    {
+      "codigo": 9313100,
+      "descricao": "Atividades de condicionamento físico"
+    }
+  ],
+  "natureza_juridica": "Sociedade Empresária Limitada",
+  "regime_tributario": [],
+  "situacao_especial": "",
+  "opcao_pelo_simples": true,
+  "situacao_cadastral": 2,
+  "data_opcao_pelo_mei": "2020-10-27",
+  "data_exclusao_do_mei": "2024-12-31",
+  "cnae_fiscal_descricao": "Agências de viagens",
+  "codigo_municipio_ibge": 4316758,
+  "data_inicio_atividade": "2020-10-27",
+  "data_situacao_especial": null,
+  "data_opcao_pelo_simples": "2026-01-01",
+  "data_situacao_cadastral": "2020-10-27",
+  "nome_cidade_no_exterior": "",
+  "codigo_natureza_juridica": 2062,
+  "data_exclusao_do_simples": null,
+  "motivo_situacao_cadastral": 0,
+  "ente_federativo_responsavel": "",
+  "identificador_matriz_filial": 1,
+  "qualificacao_do_responsavel": 49,
+  "descricao_situacao_cadastral": "ATIVA",
+  "descricao_tipo_de_logradouro": "RUA",
+  "descricao_motivo_situacao_cadastral": "SEM MOTIVO",
+  "descricao_identificador_matriz_filial": "MATRIZ"
+}
