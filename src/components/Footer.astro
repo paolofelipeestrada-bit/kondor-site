@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { site, whatsappLink } from '../data/site';
+import { site, lojas, whatsappLink } from '../data/site';
 const ano = new Date().getFullYear();
 ---
 <footer class="relative overflow-hidden bg-kondor-950 text-kondor-100">
@@ -33,14 +33,18 @@ const ano = new Date().getFullYear();
       </ul>
     </div>
     <div class="md:col-span-3">
-      <h2 class="font-display text-sm font-extrabold uppercase tracking-widest text-white">Visite a loja</h2>
-      <p class="mt-4 flex gap-3"><Icon nome="pin" class="size-5 shrink-0 text-kondor-400" /><span>{site.endereco.rua}<br />{site.endereco.bairro}, {site.endereco.cidade} / {site.endereco.uf}<br />CEP {site.endereco.cep}</span></p>
+      <h2 class="font-display text-sm font-extrabold uppercase tracking-widest text-white">{lojas.length > 1 ? 'Nossas lojas' : 'Visite a loja'}</h2>
+      <ul class="mt-4 space-y-5">
+        {lojas.map((l) => (
+          <li class="flex gap-3"><Icon nome="pin" class="size-5 shrink-0 text-kondor-400" /><span>{lojas.length > 1 && <strong class="block font-display text-white">{l.nome}</strong>}{l.rua}<br />{l.bairro && `${l.bairro}, `}{l.cidade} / {l.uf}{l.cep && <><br />CEP {l.cep}</>}</span></li>
+        ))}
+      </ul>
     </div>
   </div>
   <div class="border-t border-white/10">
     <div class="container-k flex flex-col gap-2 py-6 text-sm text-kondor-300 md:flex-row md:items-center md:justify-between">
       <p>© {ano} {site.nome} · {site.razaoSocial} · CNPJ {site.cnpj}{site.cadastur && ` · Cadastur ${site.cadastur}`}</p>
-      <p>Santa Clara do Sul · Vale do Taquari · RS</p>
+      <p>{lojas.map((l) => l.cidade).join(' · ')} · Vale do Taquari · RS</p>
     </div>
   </div>
 </footer>

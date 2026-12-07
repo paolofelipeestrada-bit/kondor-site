@@ -3,7 +3,9 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsFlutuante from '../components/WhatsFlutuante.astro';
-import { site } from '../data/site';
+import { site, lojas } from '../data/site';
+import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props { titulo?: string; descricao?: string; headerClaro?: boolean }
 const { titulo, descricao = site.descricao, headerClaro = false } = Astro.props;
@@ -18,14 +20,14 @@ const schema = {
   telephone: '+' + site.whatsapp,
   email: site.email,
   foundingDate: String(site.desde),
-  address: {
+  address: lojas.map((l) => ({
     '@type': 'PostalAddress',
-    streetAddress: site.endereco.rua,
-    addressLocality: site.endereco.cidade,
-    addressRegion: site.endereco.uf,
-    postalCode: site.endereco.cep,
+    streetAddress: l.rua,
+    addressLocality: l.cidade,
+    addressRegion: l.uf,
+    postalCode: l.cep,
     addressCountry: 'BR',
-  },
+  })),
   areaServed: ['Santa Clara do Sul', 'Lajeado', 'Vale do Taquari', 'Rio Grande do Sul'],
   sameAs: [site.instagram, site.facebook],
 };
@@ -49,6 +51,8 @@ const schema = {
     <meta property="og:image" content={new URL('/og.png', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <Analytics />
+    <SpeedInsights />
   </head>
   <body class="min-h-dvh">
     <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">Pular para o conteúdo</a>
