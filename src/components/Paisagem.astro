@@ -1,45 +1,67 @@
 ---
-// Ilustração do Vale (morros, rio, sol e pássaros) nas cores da marca.
+// Ilustração do Vale (morros, sol, araucárias e pássaros) nas cores da marca.
 // Fica no lugar das fotos até chegarem as fotos reais.
-interface Props { class?: string; variante?: 'amanhecer' | 'dia' }
-const { class: cls = '', variante = 'amanhecer' } = Astro.props;
-const ceu = variante === 'amanhecer'
-  ? ['#062e2a', '#0b4a44', '#147f73', '#4fb2a8', '#f6d58e']
-  : ['#d5efea', '#eef8f6', '#fdfaf4', '#fdfaf4', '#fdfaf4'];
+// Com parallax=true, as camadas se movem em velocidades diferentes ao rolar a página.
+interface Props { class?: string; parallax?: boolean }
+const { class: cls = '', parallax = false } = Astro.props;
+const p = (d: number) => (parallax ? { 'data-depth': d } : {});
+const araucaria = (x: number, y: number, s = 1) =>
+  `translate(${x} ${y}) scale(${s})`;
 ---
-<svg class={cls} viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<svg class={cls} viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" data-paisagem>
   <defs>
-    <linearGradient id={`ceu-${variante}`} x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color={ceu[0]} /><stop offset=".35" stop-color={ceu[1]} />
-      <stop offset=".62" stop-color={ceu[2]} /><stop offset=".82" stop-color={ceu[3]} /><stop offset="1" stop-color={ceu[4]} />
+    <linearGradient id="k-ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#062e2a" /><stop offset=".35" stop-color="#0b4a44" />
+      <stop offset=".62" stop-color="#147f73" /><stop offset=".82" stop-color="#4fb2a8" /><stop offset="1" stop-color="#f6d58e" />
     </linearGradient>
-    <radialGradient id={`sol-${variante}`} cx=".5" cy=".5" r=".5">
+    <radialGradient id="k-sol" cx=".5" cy=".5" r=".5">
       <stop offset="0" stop-color="#fff3d1" /><stop offset=".45" stop-color="#f6d58e" stop-opacity=".9" /><stop offset="1" stop-color="#f2b84b" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id={`rio-${variante}`} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#aee0d8" /><stop offset="1" stop-color="#7fcbc1" />
+    <linearGradient id="k-nevoa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef8f6" stop-opacity="0" /><stop offset="1" stop-color="#eef8f6" stop-opacity=".18" />
     </linearGradient>
+    <g id="k-araucaria">
+      <rect x="-3" y="-90" width="6" height="90" />
+      <path d="M-46-62q46-30 92 0q-46-12-92 0zM-38-80q38-24 76 0q-38-10-76 0zM-28-96q28-18 56 0q-28-8-56 0zM-50-44q50-28 100 0q-50-12-100 0z" />
+    </g>
   </defs>
-  <rect width="1600" height="900" fill={`url(#ceu-${variante})`} />
-  <circle cx="1120" cy="560" r="260" fill={`url(#sol-${variante})`} />
-  <circle cx="1120" cy="560" r="70" fill="#fff3d1" opacity=".95" />
-  <!-- pássaros -->
-  <g fill="none" stroke="#062e2a" stroke-width="3" stroke-linecap="round" opacity=".55">
-    <path d="M1240 250q14-12 28 0q14-12 28 0" class="animate-float" />
-    <path d="M1320 300q10-9 20 0q10-9 20 0" class="animate-float [animation-delay:-2s]" />
-    <path d="M1190 320q8-7 16 0q8-7 16 0" class="animate-float [animation-delay:-4s]" />
+
+  <rect width="1600" height="900" fill="url(#k-ceu)" />
+
+  <g {...p(0.08)}>
+    <circle cx="1120" cy="560" r="300" fill="url(#k-sol)" class="k-sol" />
+    <circle cx="1120" cy="560" r="72" fill="#fff3d1" opacity=".95" />
   </g>
+
+  <!-- bando de pássaros atravessando o céu -->
+  <g class="k-bando" fill="none" stroke="#062e2a" stroke-width="3" stroke-linecap="round" opacity=".5">
+    <path d="M0 0q14-12 28 0q14-12 28 0" class="k-asa" />
+    <path d="M70 40q10-9 20 0q10-9 20 0" class="k-asa [animation-delay:-.3s]" />
+    <path d="M-40 60q8-7 16 0q8-7 16 0" class="k-asa [animation-delay:-.6s]" />
+    <path d="M40 90q7-6 14 0q7-6 14 0" class="k-asa [animation-delay:-.9s]" />
+  </g>
+
   <!-- morros, do mais distante para o mais perto -->
-  <path d="M0 560C180 480 320 520 470 470S760 400 900 470s280 40 420-20 220-30 280 0V900H0z" fill="#4fb2a8" opacity=".55" />
-  <path d="M0 620c160-60 300-40 430-90s300-40 420 20 250 60 400 10 260-60 350-30V900H0z" fill="#2a9c96" opacity=".8" />
-  <path d="M0 690c200-70 360-20 520-60s290-90 470-30 300 40 420 0 150-20 190-10V900H0z" fill="#1a8a80" />
-  <path d="M0 760c180-40 340 10 520-20s300-80 480-40 320 50 600-10V900H0z" fill="#147f73" />
-  <path d="M0 830c220-30 420 10 640-10s400-50 600-20 260 20 360 10V900H0z" fill="#0f6158" />
-  <!-- araucárias e árvores -->
-  <g fill="#0b4a44">
-    <path d="M190 770v-60m-26 20q26-18 52 0m-44-20q18-14 36 0m-30-18q12-9 24 0" stroke="#0b4a44" stroke-width="5" stroke-linecap="round" fill="none"/>
-    <circle cx="1350" cy="760" r="28" /><rect x="1346" y="770" width="8" height="40" />
-    <circle cx="1400" cy="775" r="20" /><rect x="1397" y="782" width="6" height="30" />
-    <circle cx="300" cy="800" r="22" /><rect x="297" y="808" width="6" height="30" />
+  <g {...p(0.14)}><path d="M0 560C180 480 320 520 470 470S760 400 900 470s280 40 420-20 220-30 280 0V1000H0z" fill="#4fb2a8" opacity=".55" /></g>
+  <g {...p(0.22)}><path d="M0 620c160-60 300-40 430-90s300-40 420 20 250 60 400 10 260-60 350-30V1000H0z" fill="#2a9c96" opacity=".8" /></g>
+  <rect y="560" width="1600" height="340" fill="url(#k-nevoa)" />
+  <g {...p(0.3)}>
+    <path d="M0 690c200-70 360-20 520-60s290-90 470-30 300 40 420 0 150-20 190-10V1000H0z" fill="#1a8a80" />
+    <g fill="#147f73">
+      <use href="#k-araucaria" transform={araucaria(1180, 652, 0.55)} />
+      <use href="#k-araucaria" transform={araucaria(1225, 660, 0.42)} />
+      <use href="#k-araucaria" transform={araucaria(640, 640, 0.48)} />
+    </g>
+  </g>
+  <g {...p(0.4)}>
+    <path d="M0 760c180-40 340 10 520-20s300-80 480-40 320 50 600-10V1000H0z" fill="#147f73" />
+    <g fill="#0f6158">
+      <use href="#k-araucaria" transform={araucaria(1360, 752, 0.9)} />
+      <use href="#k-araucaria" transform={araucaria(1440, 760, 0.7)} />
+      <use href="#k-araucaria" transform={araucaria(210, 765, 0.85)} />
+    </g>
+  </g>
+  <g {...p(0.5)}>
+    <path d="M0 830c220-30 420 10 640-10s400-50 600-20 260 20 360 10V1000H0z" fill="#0f6158" />
   </g>
 </svg>

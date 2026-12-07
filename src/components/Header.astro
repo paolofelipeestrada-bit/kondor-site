@@ -13,7 +13,7 @@ const links = [
 const atual = Astro.url.pathname.replace(/\/$/, '');
 ---
 <header id="topo" data-claro={claro ? '' : undefined}
-  class="group/h fixed inset-x-0 top-0 z-50 transition-all duration-500 data-[solido]:bg-areia-50/90 data-[solido]:shadow-[0_1px_0_rgba(6,46,42,.08)] data-[solido]:backdrop-blur-xl">
+  class="group/h fixed inset-x-0 top-0 z-50 transition-all duration-500 data-[escondido]:-translate-y-full data-[solido]:bg-areia-50/90 data-[solido]:shadow-[0_1px_0_rgba(6,46,42,.08)] data-[solido]:backdrop-blur-xl">
   <div class="container-k flex h-20 items-center justify-between gap-6">
     <a href="/" class="relative z-10 shrink-0" aria-label="Kondor Turismo, página inicial">
       <span class="block group-data-[solido]/h:hidden group-data-[claro]/h:hidden"><Logo variante="branco" tamanho="sm" /></span>
@@ -53,14 +53,18 @@ const atual = Astro.url.pathname.replace(/\/$/, '');
 </header>
 
 <script>
-  const topo = document.getElementById('topo')!;
-  const onScroll = () => topo.toggleAttribute('data-solido', window.scrollY > 40);
-  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
-  const menu = document.getElementById('menu-movel')!;
-  const abrir = document.getElementById('menu-abrir')!;
-  const set = (v: boolean) => { menu.toggleAttribute('data-aberto', v); abrir.setAttribute('aria-expanded', String(v)); document.body.style.overflow = v ? 'hidden' : ''; };
-  abrir.addEventListener('click', () => set(true));
-  document.getElementById('menu-fechar')!.addEventListener('click', () => set(false));
-  menu.addEventListener('click', (e) => { if (e.target === menu) set(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  document.addEventListener('astro:page-load', () => {
+    const topo = document.getElementById('topo')!;
+    const menu = document.getElementById('menu-movel')!;
+    const abrir = document.getElementById('menu-abrir')!;
+    const set = (v: boolean) => {
+      menu.toggleAttribute('data-aberto', v); topo.toggleAttribute('data-menu-aberto', v);
+      abrir.setAttribute('aria-expanded', String(v)); document.body.style.overflow = v ? 'hidden' : '';
+    };
+    abrir.addEventListener('click', () => set(true));
+    document.getElementById('menu-fechar')!.addEventListener('click', () => set(false));
+    menu.addEventListener('click', (e) => { if (e.target === menu) set(false); });
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  });
 </script>

@@ -26,11 +26,15 @@ const categorias = Object.entries(categoriasNome);
     </div>
   </section>
   <script>
+    document.addEventListener('astro:page-load', () => {
     const botoes = document.querySelectorAll<HTMLButtonElement>('.filtro');
     botoes.forEach((b) => b.addEventListener('click', () => {
       const f = b.dataset.filtro;
       botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       document.querySelectorAll<HTMLElement>('[data-categoria]').forEach((c) => { c.hidden = f !== 'todos' && c.dataset.categoria !== f; });
     }));
+    const h = location.hash.slice(1);
+    document.querySelector<HTMLButtonElement>(`.filtro[data-filtro="${h}"]`)?.click();
+    });
   </script>
 </Base>

@@ -4,7 +4,7 @@ interface Props { eyebrow: string; titulo: string; texto?: string }
 const { eyebrow, titulo, texto } = Astro.props;
 ---
 <section class="relative isolate overflow-hidden pb-32 pt-40 text-white sm:pb-40 sm:pt-48">
-  <Paisagem class="absolute inset-0 -z-10 size-full" />
+  <Paisagem parallax class="absolute inset-0 -z-10 size-full" />
   <div class="absolute inset-0 -z-10 bg-kondor-950/30"></div>
   <div class="container-k">
     <p class="eyebrow reveal !text-kondor-200">{eyebrow}</p>
