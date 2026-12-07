@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import CabecalhoPagina from '../components/CabecalhoPagina.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappLink } from '../data/site';
+const mapa = `https://www.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&output=embed`;
+const rota = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.mapsQuery)}`;
+---
+<Base titulo="Contato" descricao="Fale com a Kondor Turismo pelo WhatsApp ou visite nossa loja na Rua Coronel José Diel, 485, em Santa Clara do Sul (RS).">
+  <CabecalhoPagina eyebrow="Fale com a gente" titulo="Bora planejar sua próxima viagem?" texto="O jeito mais rápido é pelo WhatsApp. Mas pode passar na loja também, o café é por nossa conta." />
+  <section class="relative z-10 -mt-16 pb-28">
+    <div class="container-k grid gap-6 lg:grid-cols-12">
+      <div class="reveal flex flex-col gap-4 lg:col-span-5">
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="group flex items-center gap-5 rounded-[1.75rem] bg-whats p-7 text-kondor-950 shadow-xl shadow-whats/20 transition hover:-translate-y-1">
+          <Icon nome="whatsapp" class="size-12" />
+          <span><span class="block font-display text-sm font-extrabold uppercase tracking-wider">WhatsApp</span><span class="font-display text-2xl font-black">{site.telefoneExibicao}</span></span>
+          <Icon nome="seta" class="ml-auto size-6 transition group-hover:translate-x-1" />
+        </a>
+        <div class="rounded-[1.75rem] bg-white p-7 ring-1 ring-kondor-100">
+          <ul class="space-y-5">
+            <li class="flex gap-4"><Icon nome="telefone" class="size-6 shrink-0 text-kondor-500" /><span><span class="block text-sm font-bold text-kondor-600">Telefones</span>{site.telefones.join(' · ')}</span></li>
+            <li class="flex gap-4"><Icon nome="email" class="size-6 shrink-0 text-kondor-500" /><span><span class="block text-sm font-bold text-kondor-600">E-mail</span><a class="break-all hover:text-kondor-600" href={`mailto:${site.email}`}>{site.email}</a></span></li>
+            <li class="flex gap-4"><Icon nome="pin" class="size-6 shrink-0 text-kondor-500" /><span><span class="block text-sm font-bold text-kondor-600">Endereço</span>{site.endereco.rua}<br />{site.endereco.bairro}, {site.endereco.cidade} / {site.endereco.uf} · CEP {site.endereco.cep}</span></li>
+            <li class="flex gap-4"><Icon nome="instagram" class="size-6 shrink-0 text-kondor-500" /><span><span class="block text-sm font-bold text-kondor-600">Instagram</span><a class="hover:text-kondor-600" href={site.instagram} target="_blank" rel="noopener">{site.instagramUser}</a></span></li>
+          </ul>
+          <a href={rota} target="_blank" rel="noopener" class="btn-outline mt-7 w-full"><Icon nome="pin" class="size-5" /> Como chegar</a>
+        </div>
+      </div>
+      <div class="reveal min-h-96 overflow-hidden rounded-[1.75rem] bg-kondor-100 ring-1 ring-kondor-100 lg:col-span-7">
+        <iframe src={mapa} title="Mapa da loja Kondor Turismo" class="size-full min-h-96" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</Base>

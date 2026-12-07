@@ -1,0 +1,48 @@
+export const experiencias = [
+  { icone: 'onibus', titulo: 'Passeios no Vale', texto: 'Bate-voltas pelo Vale do Taquari: Cristo Protetor, cidades históricas, chocolates, vinícolas e paisagens que ficam do lado de casa.', categoria: 'passeio' },
+  { icone: 'bota', titulo: 'Caminhadas e natureza', texto: 'Trilhas guiadas pelo interior, entre figueiras centenárias, cascatas e mirantes, com café colonial no final.', categoria: 'caminhada' },
+  { icone: 'grupo', titulo: 'Excursões em grupo', texto: 'Praia, serra e destinos especiais com transporte turístico, serviço de bordo e guia do começo ao fim.', categoria: 'excursao' },
+  { icone: 'aviao', titulo: 'Nacionais e internacionais', texto: 'Viagens sob medida para o Brasil e o mundo, com o cuidado de quem planeja cada detalhe junto com você.', categoria: 'viagem' },
+] as const;
+
+export const diferenciais = [
+  { icone: 'escudo', titulo: 'Guia Cadastur', texto: 'Guiamento profissional, registrado no Ministério do Turismo e formado pelo Senac.' },
+  { icone: 'coracao', titulo: 'Atendimento de perto', texto: 'Quem planeja a viagem é quem viaja com você. Nada de call center.' },
+  { icone: 'estrela', titulo: 'Pioneira na cidade', texto: 'A primeira agência de viagens de Santa Clara do Sul, desde 2022 na cidade.' },
+  { icone: 'check', titulo: 'Tudo organizado', texto: 'Transporte, ingressos, refeições e roteiro: você só aproveita.' },
+];
+
+export const inclusos = [
+  { icone: 'onibus', texto: 'Transporte turístico' },
+  { icone: 'bandeja', texto: 'Serviço de bordo' },
+  { icone: 'escudo', texto: 'Guia Cadastur' },
+  { icone: 'ingresso', texto: 'Ingressos' },
+  { icone: 'talheres', texto: 'Refeições' },
+  { icone: 'cama', texto: 'Hospedagem' },
+];
+
+// Lugares que a Kondor já levou grupos (fonte: imprensa regional 2024–2025)
+export const lugares = [
+  { nome: 'Cristo Protetor', local: 'Encantado · RS', detalhe: 'A maior estátua de Jesus do Brasil, com 43,5 m' },
+  { nome: 'Figueira Centenária', local: 'Santa Clara do Sul · RS', detalhe: 'Quase 500 anos, 18 m de altura e trilha até três cascatas' },
+  { nome: 'Parque Witeck', local: 'Novo Cabrais · RS', detalhe: '70 hectares com plantas dos cinco continentes' },
+  { nome: 'Aqueduto de Candelária', local: 'Candelária · RS', detalhe: '79 arcos de pedra do século XIX' },
+  { nome: 'Recanto Três Arroios', local: 'Santa Clara do Sul · RS', detalhe: 'Cascata, fazendinha e passeio de carroça' },
+  { nome: 'Lagoa da Garibaldi', local: 'Encantado · RS', detalhe: 'Cartão-postal do Vale do Taquari' },
+  { nome: 'Canasvieiras', local: 'Florianópolis · SC', detalhe: 'Mar calmo e areia clara no norte da ilha' },
+  { nome: 'Divine Chocolates', local: 'Encantado · RS', detalhe: 'Um final de passeio doce' },
+];
+
+export const passos = [
+  { n: '01', titulo: 'Escolha', texto: 'Veja os próximos roteiros ou conte o que você sonha.' },
+  { n: '02', titulo: 'Chame no WhatsApp', texto: 'Tire dúvidas direto com a gente, sem robô.' },
+  { n: '03', titulo: 'Garanta sua vaga', texto: 'Confirme sua reserva direto com a gente.' },
+  { n: '04', titulo: 'Viaje tranquilo', texto: 'A gente cuida de tudo. Você só aproveita.' },
+];
+
+export const categoriasNome: Record<string, string> = {
+  passeio: 'Passeio no Vale',
+  caminhada: 'Caminhada',
+  excursao: 'Excursão',
+  viagem: 'Viagem',
+};

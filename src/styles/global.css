@@ -1,0 +1,68 @@
+@import '@fontsource-variable/nunito';
+@import '@fontsource-variable/nunito-sans';
+@import '@fontsource/caveat/700.css';
+@import 'tailwindcss';
+
+@theme {
+  /* Cores da marca: tiradas do logo oficial */
+  --color-kondor-50: #eef8f6;
+  --color-kondor-100: #d5efea;
+  --color-kondor-200: #aee0d8;
+  --color-kondor-300: #7fcbc1;
+  --color-kondor-400: #4fb2a8;
+  --color-kondor-500: #2a9c96; /* verde-água claro (asa e TURISMO) */
+  --color-kondor-600: #1a8a80;
+  --color-kondor-700: #147f73; /* verde principal (condor e KONDOR) */
+  --color-kondor-800: #0f6158;
+  --color-kondor-900: #0b4a44;
+  --color-kondor-950: #062e2a;
+
+  --color-areia-50: #fdfaf4;
+  --color-areia-100: #f8f1e4;
+  --color-areia-200: #efe2c9;
+  --color-sol: #f2b84b; /* destaque quente, usado com moderação */
+  --color-whats: #25d366;
+
+  --font-display: 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Nunito Sans Variable', system-ui, sans-serif;
+  --font-script: 'Caveat', cursive;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-drift: drift 40s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes drift {
+  from { transform: translateX(-10%); }
+  to { transform: translateX(110%); }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-areia-50 font-sans text-kondor-950 antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-balance; }
+  ::selection { @apply bg-kondor-500 text-white; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-sol; }
+}
+
+@utility container-k { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+@utility eyebrow { @apply font-display text-sm font-extrabold uppercase tracking-[0.2em] text-kondor-600; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-display text-base font-extrabold transition duration-300 active:scale-[0.97]; }
+@utility btn-whats { @apply btn bg-whats text-kondor-950 shadow-lg shadow-whats/30 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-whats/40; }
+@utility btn-primary { @apply btn bg-kondor-700 text-white shadow-lg shadow-kondor-700/25 hover:-translate-y-0.5 hover:bg-kondor-800; }
+@utility btn-ghost { @apply btn border-2 border-white/40 text-white backdrop-blur hover:border-white hover:bg-white/10; }
+@utility btn-outline { @apply btn border-2 border-kondor-700 text-kondor-700 hover:bg-kondor-700 hover:text-white; }
+/* Texto com contorno, igual às artes da marca */
+@utility marca-contorno { -webkit-text-stroke: 0.06em var(--color-kondor-900); paint-order: stroke fill; }
+@utility script { @apply font-script font-bold; }
+
+/* Revelar ao rolar */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation: none !important; scroll-behavior: auto !important; }
+}

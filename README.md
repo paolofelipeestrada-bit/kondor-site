@@ -1,8 +1,34 @@
-# Kondor Turismo · Site (fase de pesquisa)
+# Kondor Turismo · Site
 
 Repositório do futuro site da **Kondor Turismo**, agência de viagens de **Santa Clara do Sul/RS (Vale do Taquari)**.
 
-> Fase atual: **só pesquisa**. O site ainda não foi criado.
+> Fase atual: **primeira versão do visual** (Astro + Tailwind). Os roteiros estão vazios por enquanto.
+
+## Como rodar o site
+
+```bash
+npm install
+npm run dev      # abre em http://localhost:4321
+npm run build    # gera o site final em dist/
+```
+
+## Onde mexer
+
+| O quê | Arquivo |
+|---|---|
+| Telefone, WhatsApp, endereço, CNPJ, Cadastur | `src/data/site.ts` |
+| Textos das seções (experiências, diferenciais, lugares) | `src/data/conteudo.ts` |
+| Roteiros (um arquivo por roteiro) | `src/content/roteiros/` (veja `docs/modelo-roteiro.md`) |
+| Logo oficial | coloque `logo.svg`/`logo.png` (e `logo-branco.*`) em `src/assets/brand/`: o site troca sozinho |
+| Cores e fontes | `src/styles/global.css` |
+
+## Pendências do site
+- [ ] Logo oficial em arquivo (hoje aparece o nome escrito)
+- [ ] Fotos reais (hoje há ilustrações do Vale no lugar)
+- [ ] Confirmar o WhatsApp principal e o número do Cadastur
+- [ ] Hospedagem (Vercel) + domínio kondorturismo.com.br (com o Ivan)
+- [ ] Reconstrução diária do site (para roteiros vencidos sumirem)
+- [ ] Atualização automática dos roteiros (Instagram ou painel), a decidir com a Cátia
 
 ## Resumo da empresa
 

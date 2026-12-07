@@ -1,0 +1,228 @@
+---
+import Base from '../layouts/Base.astro';
+import Paisagem from '../components/Paisagem.astro';
+import Icon from '../components/Icon.astro';
+import CardRoteiro from '../components/CardRoteiro.astro';
+import SemRoteiros from '../components/SemRoteiros.astro';
+import { site, whatsappLink } from '../data/site';
+import { experiencias, diferenciais, inclusos, lugares, passos } from '../data/conteudo';
+import { proximosRoteiros } from '../data/roteiros';
+
+const roteiros = (await proximosRoteiros()).slice(0, 3);
+const anos = new Date().getFullYear() - site.desde;
+---
+<Base>
+  <!-- HERO -->
+  <section class="relative isolate flex min-h-[100svh] items-center overflow-hidden text-white">
+    <Paisagem class="absolute inset-0 -z-10 size-full" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-kondor-950/50 via-transparent to-transparent"></div>
+    <div class="container-k pb-32 pt-28 sm:pb-48 sm:pt-32">
+      <p class="eyebrow reveal !text-kondor-200 !tracking-[0.14em] sm:!tracking-[0.2em]"><span class="hidden sm:inline">Santa Clara do Sul · </span>Vale do Taquari · RS</p>
+      <h1 class="reveal mt-5 max-w-3xl text-[2.6rem] font-black leading-[1.04] sm:text-6xl lg:text-7xl [transition-delay:80ms]">
+        O amor por viajar <span class="text-kondor-200">virou Kondor.</span>
+      </h1>
+      <p class="reveal mt-3 font-display text-2xl font-black sm:mt-4 sm:text-4xl [transition-delay:160ms]">
+        E esse sonho também é <span class="script inline-block -rotate-3 text-4xl text-sol sm:text-6xl">seu!</span>
+      </p>
+      <p class="reveal mt-6 max-w-xl text-base text-kondor-50/90 sm:mt-7 sm:text-xl [transition-delay:240ms]">
+        Passeios pelo Vale, caminhadas, excursões e viagens pelo Brasil e pelo mundo, com guia Cadastur do começo ao fim.
+      </p>
+      <div class="reveal mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row [transition-delay:320ms]">
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="btn-whats text-lg"><Icon nome="whatsapp" class="size-6" /> Chamar no WhatsApp</a>
+        <a href="/roteiros" class="btn-ghost text-lg">Ver próximos roteiros <Icon nome="seta" class="size-5" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="relative z-10 -mt-14">
+    <div class="container-k">
+      <dl class="reveal grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] bg-kondor-100 shadow-2xl shadow-kondor-900/10 ring-1 ring-kondor-100 lg:grid-cols-4">
+        {[
+          { n: `${anos}+`, l: 'anos levando gente para viajar' },
+          { n: '1ª', l: 'agência de Santa Clara do Sul' },
+          { n: '64', l: 'viajantes em um só passeio' },
+          { n: '100%', l: 'roteiros com guia Cadastur' },
+        ].map((x) => (
+          <div class="bg-white p-6 text-center sm:p-8">
+            <dt class="sr-only">{x.l}</dt>
+            <dd class="font-display text-4xl font-black text-kondor-700 sm:text-5xl">{x.n}</dd>
+            <dd class="mt-1 text-sm font-semibold text-kondor-900/70">{x.l}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIAS -->
+  <section id="experiencias" class="scroll-mt-20 py-24 sm:py-32">
+    <div class="container-k">
+      <div class="reveal max-w-2xl">
+        <p class="eyebrow">Para todo tipo de viajante</p>
+        <h2 class="mt-3 text-4xl font-black text-kondor-950 sm:text-5xl">Do cantinho do Vale <br class="hidden sm:block" />ao outro lado do mundo</h2>
+      </div>
+      <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {experiencias.map((e, i) => (
+          <a href="/roteiros" class="reveal group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white p-7 ring-1 ring-kondor-100 transition duration-500 hover:-translate-y-1.5 hover:bg-kondor-700 hover:shadow-2xl hover:shadow-kondor-700/25" style={`transition-delay:${i * 80}ms`}>
+            <span class="grid size-14 place-items-center rounded-2xl bg-kondor-50 text-kondor-700 transition group-hover:bg-white/15 group-hover:text-white"><Icon nome={e.icone} class="size-7" /></span>
+            <h3 class="mt-6 text-xl font-extrabold text-kondor-950 transition group-hover:text-white">{e.titulo}</h3>
+            <p class="mt-2 text-kondor-900/70 transition group-hover:text-kondor-50">{e.texto}</p>
+            <span class="mt-6 inline-flex items-center gap-1 font-display font-extrabold text-kondor-600 transition group-hover:text-white">Ver roteiros <Icon nome="seta" class="size-4 transition group-hover:translate-x-1" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PRÓXIMAS SAÍDAS -->
+  <section class="relative overflow-hidden bg-kondor-900 py-24 text-white sm:py-32">
+    <div class="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-kondor-500/20 blur-3xl"></div>
+    <div class="container-k relative">
+      <div class="reveal flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div>
+          <p class="eyebrow !text-kondor-300">Agenda</p>
+          <h2 class="mt-3 text-4xl font-black sm:text-5xl">Próximas saídas</h2>
+        </div>
+        <a href="/roteiros" class="btn-ghost self-start sm:self-auto">Todos os roteiros <Icon nome="seta" class="size-5" /></a>
+      </div>
+      <div class="reveal mt-12">
+        {roteiros.length ? (
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{roteiros.map((r) => <CardRoteiro roteiro={r} />)}</div>
+        ) : <SemRoteiros escuro />}
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUE A KONDOR -->
+  <section class="py-24 sm:py-32">
+    <div class="container-k grid items-center gap-16 lg:grid-cols-2">
+      <div class="reveal">
+        <p class="eyebrow">Por que viajar com a Kondor</p>
+        <h2 class="mt-3 text-4xl font-black text-kondor-950 sm:text-5xl">Viajar é bom. <br />Viajar <span class="script text-6xl text-kondor-500 sm:text-7xl">sem preocupação</span> é melhor.</h2>
+        <p class="mt-6 max-w-lg text-lg text-kondor-900/75">Cada passeio é pensado nos detalhes: horários, paradas, refeições e aquele lugar escondido que só quem é do Vale conhece.</p>
+        <div class="mt-10">
+          <p class="font-display text-sm font-extrabold uppercase tracking-widest text-kondor-700">O que costuma estar incluso</p>
+          <ul class="mt-4 flex flex-wrap gap-2.5">
+            {inclusos.map((x) => <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-semibold text-kondor-800 ring-1 ring-kondor-100"><Icon nome={x.icone} class="size-4 text-kondor-500" />{x.texto}</li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        {diferenciais.map((d, i) => (
+          <div class:list={['reveal rounded-[1.75rem] p-7', i % 3 === 0 ? 'bg-kondor-700 text-white' : 'bg-white ring-1 ring-kondor-100', i % 2 === 1 && 'sm:translate-y-10']} style={`transition-delay:${i * 90}ms`}>
+            <Icon nome={d.icone} class:list={['size-9', i % 3 === 0 ? 'text-kondor-200' : 'text-kondor-500']} />
+            <h3 class:list={['mt-5 text-xl font-extrabold', i % 3 === 0 ? 'text-white' : 'text-kondor-950']}>{d.titulo}</h3>
+            <p class:list={['mt-2', i % 3 === 0 ? 'text-kondor-50/85' : 'text-kondor-900/70']}>{d.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CÁTIA -->
+  <section class="relative overflow-hidden bg-areia-100 py-24 sm:py-32">
+    <div class="container-k grid items-center gap-14 lg:grid-cols-12">
+      <div class="reveal relative mx-auto w-full max-w-sm lg:col-span-5">
+        <div class="absolute -inset-4 rotate-6 rounded-[2.5rem] bg-kondor-500/25"></div>
+        <!-- TODO: trocar pela foto da Cátia (src/assets/fotos/catia.jpg) -->
+        <div class="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-kondor-600 to-kondor-900 shadow-2xl">
+          <Paisagem class="absolute inset-0 size-full opacity-70" />
+          <span class="relative font-display text-8xl font-black text-white/90">CK</span>
+        </div>
+        <div class="absolute -bottom-6 -right-4 rounded-2xl bg-white px-5 py-4 shadow-xl sm:-right-8">
+          <p class="font-display text-sm font-extrabold text-kondor-700">Guia de turismo</p>
+          <p class="text-xs font-semibold text-kondor-900/60">Cadastur · formada pelo Senac</p>
+        </div>
+      </div>
+      <div class="reveal lg:col-span-7">
+        <p class="eyebrow">Quem viaja com você</p>
+        <blockquote class="mt-5">
+          <p class="font-display text-3xl font-extrabold leading-snug text-kondor-950 sm:text-4xl">
+            <span class="text-6xl leading-none text-kondor-500">“</span>As pessoas estão procurando o Vale. Cabe a nós, guias, transformar a visita em uma <span class="script text-5xl text-kondor-600 sm:text-6xl">vivência</span>.”
+          </p>
+          <footer class="mt-6 flex items-center gap-4">
+            <span class="h-0.5 w-12 bg-kondor-500"></span>
+            <span><strong class="block font-display text-lg text-kondor-900">Cátia Kolling</strong><span class="text-kondor-900/70">Fundadora, diretora e guia da Kondor Turismo</span></span>
+          </footer>
+        </blockquote>
+        <p class="mt-8 max-w-xl text-lg text-kondor-900/75">Professora, guia formada pelo Senac e há mais de 15 anos no turismo, a Cátia criou a Kondor em 2018, em Lajeado. Em 2022 levou a agência para Santa Clara do Sul, onde abriu a primeira agência de viagens da cidade.</p>
+        <a href="/sobre" class="btn-outline mt-8">Conheça nossa história <Icon nome="seta" class="size-5" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LUGARES -->
+  <section class="overflow-hidden py-24 sm:py-32">
+    <div class="container-k">
+      <div class="reveal max-w-2xl">
+        <p class="eyebrow">Por onde já passamos</p>
+        <h2 class="mt-3 text-4xl font-black text-kondor-950 sm:text-5xl">Lugares que nossos viajantes já conheceram</h2>
+      </div>
+    </div>
+    <div class="reveal mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 [scrollbar-width:none] sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+      {lugares.map((l, i) => (
+        <article class="group relative flex h-80 w-72 shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[1.75rem] p-6 text-white">
+          <div class:list={['absolute inset-0 -z-10 transition duration-700 group-hover:scale-105', ['bg-gradient-to-br from-kondor-500 to-kondor-900', 'bg-gradient-to-br from-kondor-700 to-kondor-950', 'bg-gradient-to-br from-kondor-400 to-kondor-800'][i % 3]]}></div>
+          <svg class="absolute inset-x-0 bottom-0 -z-10 h-40 w-full opacity-40" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d={['M0 90q75-50 150-10t150-20v100H0z', 'M0 70q90 40 170-10t130 10v90H0z', 'M0 100q60-60 140-20t160-30v110H0z'][i % 3]} fill="#062e2a" /></svg>
+          <span class="mb-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur"><Icon nome="pin" class="size-3.5" />{l.local}</span>
+          <h3 class="text-2xl font-black">{l.nome}</h3>
+          <p class="mt-1 text-sm text-kondor-50/85">{l.detalhe}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="bg-white py-24 sm:py-32">
+    <div class="container-k">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Simples assim</p>
+        <h2 class="mt-3 text-4xl font-black text-kondor-950 sm:text-5xl">Como reservar sua viagem</h2>
+      </div>
+      <ol class="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="absolute left-0 right-0 top-8 hidden h-0.5 bg-gradient-to-r from-transparent via-kondor-200 to-transparent lg:block"></div>
+        {passos.map((p, i) => (
+          <li class="reveal relative text-center" style={`transition-delay:${i * 100}ms`}>
+            <span class="relative mx-auto grid size-16 place-items-center rounded-full bg-kondor-700 font-display text-xl font-black text-white ring-8 ring-white">{p.n}</span>
+            <h3 class="mt-6 text-xl font-extrabold text-kondor-950">{p.titulo}</h3>
+            <p class="mx-auto mt-2 max-w-60 text-kondor-900/70">{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- GRUPOS -->
+  <section class="py-24 sm:py-28">
+    <div class="container-k">
+      <div class="reveal relative overflow-hidden rounded-[2.5rem] bg-kondor-700 px-7 py-14 text-white sm:px-14 sm:py-20">
+        <Paisagem class="absolute inset-0 size-full opacity-30 mix-blend-luminosity" />
+        <div class="relative grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p class="eyebrow !text-kondor-200">Grupos, empresas e escolas</p>
+            <h2 class="mt-3 text-4xl font-black sm:text-5xl">Tem uma turma? A gente monta a viagem.</h2>
+            <p class="mt-5 max-w-lg text-lg text-kondor-50/90">Excursões fechadas para grupos de amigos, terceira idade, igrejas, empresas e turismo pedagógico para escolas, com roteiro feito sob medida.</p>
+          </div>
+          <div class="flex flex-col gap-3 sm:flex-row lg:justify-end">
+            <a href={whatsappLink('Olá! Gostaria de um orçamento de viagem para um grupo.')} target="_blank" rel="noopener" class="btn-whats text-lg"><Icon nome="whatsapp" class="size-6" /> Pedir orçamento</a>
+            <a href="/grupos" class="btn-ghost text-lg">Saiba mais</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="pb-28">
+    <div class="container-k">
+      <div class="reveal flex flex-col items-center gap-6 rounded-[2rem] bg-white p-10 text-center ring-1 ring-kondor-100 sm:flex-row sm:text-left">
+        <span class="grid size-20 shrink-0 place-items-center rounded-3xl bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white"><Icon nome="instagram" class="size-10" /></span>
+        <div class="flex-1">
+          <h2 class="text-2xl font-black text-kondor-950 sm:text-3xl">Acompanhe as viagens no Instagram</h2>
+          <p class="mt-1 text-kondor-900/70">Fotos dos passeios, novidades e as vagas abertas primeiro em {site.instagramUser}.</p>
+        </div>
+        <a href={site.instagram} target="_blank" rel="noopener" class="btn-primary">Seguir {site.instagramUser}</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import CabecalhoPagina from '../../components/CabecalhoPagina.astro';
+import CardRoteiro from '../../components/CardRoteiro.astro';
+import SemRoteiros from '../../components/SemRoteiros.astro';
+import { proximosRoteiros } from '../../data/roteiros';
+import { categoriasNome } from '../../data/conteudo';
+const roteiros = await proximosRoteiros();
+const categorias = Object.entries(categoriasNome);
+---
+<Base titulo="Roteiros e próximas saídas" descricao="Próximas saídas da Kondor Turismo: passeios no Vale do Taquari, caminhadas, excursões em grupo e viagens, saindo de Santa Clara do Sul e Lajeado.">
+  <CabecalhoPagina eyebrow="Agenda Kondor" titulo="Próximas saídas" texto="Passeios, caminhadas, excursões e viagens saindo de Santa Clara do Sul, com passagem por Lajeado. Vagas limitadas." />
+  <section class="relative z-10 -mt-16 pb-28">
+    <div class="container-k">
+      {roteiros.length ? (
+        <>
+          <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar por tipo">
+            <button data-filtro="todos" aria-pressed="true" class="filtro rounded-full bg-white px-5 py-2.5 font-display font-extrabold text-kondor-800 shadow ring-1 ring-kondor-100 aria-pressed:bg-kondor-700 aria-pressed:text-white">Todos</button>
+            {categorias.map(([id, nome]) => <button data-filtro={id} aria-pressed="false" class="filtro rounded-full bg-white px-5 py-2.5 font-display font-extrabold text-kondor-800 shadow ring-1 ring-kondor-100 aria-pressed:bg-kondor-700 aria-pressed:text-white">{nome}</button>)}
+          </div>
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {roteiros.map((r) => <div data-categoria={r.data.categoria}><CardRoteiro roteiro={r} /></div>)}
+          </div>
+        </>
+      ) : <SemRoteiros />}
+    </div>
+  </section>
+  <script>
+    const botoes = document.querySelectorAll<HTMLButtonElement>('.filtro');
+    botoes.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.filtro;
+      botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-categoria]').forEach((c) => { c.hidden = f !== 'todos' && c.dataset.categoria !== f; });
+    }));
+  </script>
+</Base>

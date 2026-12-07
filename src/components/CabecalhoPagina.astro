@@ -1,0 +1,15 @@
+---
+import Paisagem from './Paisagem.astro';
+interface Props { eyebrow: string; titulo: string; texto?: string }
+const { eyebrow, titulo, texto } = Astro.props;
+---
+<section class="relative isolate overflow-hidden pb-32 pt-40 text-white sm:pb-40 sm:pt-48">
+  <Paisagem class="absolute inset-0 -z-10 size-full" />
+  <div class="absolute inset-0 -z-10 bg-kondor-950/30"></div>
+  <div class="container-k">
+    <p class="eyebrow reveal !text-kondor-200">{eyebrow}</p>
+    <h1 class="reveal mt-4 max-w-3xl text-5xl font-black leading-[1.05] sm:text-6xl">{titulo}</h1>
+    {texto && <p class="reveal mt-6 max-w-2xl text-lg text-kondor-50/90 sm:text-xl">{texto}</p>}
+    <slot />
+  </div>
+</section>

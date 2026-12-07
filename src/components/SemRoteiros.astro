@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { whatsappLink } from '../data/site';
+interface Props { escuro?: boolean }
+const { escuro = false } = Astro.props;
+---
+<div class:list={['relative overflow-hidden rounded-[2rem] p-8 text-center sm:p-14', escuro ? 'bg-white/5 ring-1 ring-white/10' : 'bg-white ring-1 ring-kondor-100 shadow-xl shadow-kondor-900/5']}>
+  <div class="mx-auto grid size-20 place-items-center rounded-full bg-kondor-500/15 text-kondor-500">
+    <Icon nome="calendario" class="size-9" />
+  </div>
+  <h3 class:list={['mt-6 text-2xl font-extrabold sm:text-3xl', escuro ? 'text-white' : 'text-kondor-900']}>Novas saídas sendo preparadas</h3>
+  <p class:list={['mx-auto mt-3 max-w-md', escuro ? 'text-kondor-200' : 'text-kondor-800/80']}>
+    Estamos montando os próximos roteiros. Chame a gente no WhatsApp e seja o primeiro a saber quando abrirem as vagas.
+  </p>
+  <a href={whatsappLink('Olá! Quero ser avisado(a) quando abrirem os próximos roteiros da Kondor Turismo.')} target="_blank" rel="noopener" class="btn-whats mt-8">
+    <Icon nome="whatsapp" class="size-5" /> Quero ser avisado
+  </a>
+</div>

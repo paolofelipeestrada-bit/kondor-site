@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import CabecalhoPagina from '../components/CabecalhoPagina.astro';
+import Icon from '../components/Icon.astro';
+import { whatsappLink } from '../data/site';
+import { diferenciais } from '../data/conteudo';
+const linha = [
+  { ano: '2018', titulo: 'Nasce a Kondor', texto: 'Em Lajeado, a Cátia transforma anos de experiência como guia em uma agência própria, começando com viagens nacionais e internacionais.' },
+  { ano: '2022', titulo: 'Casa nova em Santa Clara do Sul', texto: 'Em 17 de agosto a Kondor inaugura sua sede na Rua Coronel José Diel e se torna a primeira agência de viagens da cidade.' },
+  { ano: '2024', titulo: 'Força para o Vale', texto: 'Depois da enchente histórica de maio, a Kondor retoma os passeios e ajuda a trazer visitantes de volta ao Vale do Taquari: 64 viajantes em um só dia em Encantado.' },
+  { ano: '2025', titulo: 'O Vale como destino', texto: 'A agência aposta no turismo receptivo e em roteiros locais que transformam a visita ao Vale em vivência.' },
+];
+---
+<Base titulo="Sobre nós" descricao="Conheça a história da Kondor Turismo, agência criada em 2018 por Cátia Kolling, guia de turismo Cadastur, e a primeira agência de viagens de Santa Clara do Sul.">
+  <CabecalhoPagina eyebrow="Nossa história" titulo="Nasceu do amor por viajar." texto="E de uma vontade simples: que mais gente conheça lugares incríveis, perto ou longe de casa, com alguém de confiança do lado." />
+
+  <section class="py-24 sm:py-32">
+    <div class="container-k grid gap-14 lg:grid-cols-12">
+      <div class="reveal lg:col-span-5">
+        <p class="eyebrow">Quem está por trás</p>
+        <h2 class="mt-3 text-4xl font-black text-kondor-950 sm:text-5xl">Cátia Kolling</h2>
+        <p class="mt-2 font-display text-lg font-bold text-kondor-600">Fundadora, diretora e guia de turismo</p>
+      </div>
+      <div class="reveal space-y-5 text-lg leading-relaxed text-kondor-900/80 lg:col-span-7">
+        <p>Professora pós-graduada e técnica em Guia de Turismo pelo Senac, a Cátia trabalha com turismo há mais de 15 anos. Em 2018 criou a Kondor Turismo, em Lajeado, para levar pessoas a viajar com o cuidado de quem conhece cada detalhe do caminho.</p>
+        <p>Em 2022 a agência mudou para Santa Clara do Sul, e a cidade ganhou a sua primeira agência de viagens. Hoje a Kondor organiza passeios pelo Vale do Taquari, caminhadas pelo interior, excursões em grupo e viagens nacionais e internacionais.</p>
+        <p>Em cada saída, quem recebe os viajantes é a própria Cátia, guia com registro no Cadastur, o cadastro oficial do Ministério do Turismo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-areia-100 py-24 sm:py-32">
+    <div class="container-k">
+      <div class="reveal max-w-2xl"><p class="eyebrow">Linha do tempo</p><h2 class="mt-3 text-4xl font-black text-kondor-950 sm:text-5xl">Nossa trajetória</h2></div>
+      <ol class="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {linha.map((l, i) => (
+          <li class="reveal relative rounded-[1.75rem] bg-white p-7 ring-1 ring-kondor-100" style={`transition-delay:${i * 90}ms`}>
+            <span class="font-display text-5xl font-black text-kondor-500">{l.ano}</span>
+            <h3 class="mt-3 text-xl font-extrabold text-kondor-950">{l.titulo}</h3>
+            <p class="mt-2 text-kondor-900/70">{l.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-32">
+    <div class="container-k">
+      <div class="reveal mx-auto max-w-3xl text-center">
+        <p class="font-display text-3xl font-extrabold leading-snug text-kondor-950 sm:text-4xl">“As pessoas estão procurando o Vale. Cabe a nós, guias, transformar a visita em uma <span class="script text-5xl text-kondor-600">vivência</span>.”</p>
+        <p class="mt-5 font-bold text-kondor-700">Cátia Kolling</p>
+      </div>
+      <div class="mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {diferenciais.map((d) => (
+          <div class="reveal rounded-[1.75rem] bg-white p-7 ring-1 ring-kondor-100">
+            <Icon nome={d.icone} class="size-9 text-kondor-500" />
+            <h3 class="mt-5 text-xl font-extrabold text-kondor-950">{d.titulo}</h3>
+            <p class="mt-2 text-kondor-900/70">{d.texto}</p>
+          </div>
+        ))}
+      </div>
+      <div class="reveal mt-16 text-center"><a href={whatsappLink()} target="_blank" rel="noopener" class="btn-whats text-lg"><Icon nome="whatsapp" class="size-6" /> Vamos viajar juntos?</a></div>
+    </div>
+  </section>
+</Base>

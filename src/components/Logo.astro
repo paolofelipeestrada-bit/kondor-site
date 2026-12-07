@@ -1,0 +1,22 @@
+---
+// Usa o arquivo oficial do logo quando ele existir em src/assets/brand/.
+// logo.(svg|png|webp)        → versão colorida
+// logo-branco.(svg|png|webp) → versão branca (para fundos escuros)
+// Enquanto o arquivo não chega, mostra o nome escrito no estilo da marca.
+import { Image } from 'astro:assets';
+interface Props { variante?: 'cor' | 'branco'; class?: string; tamanho?: 'sm' | 'md' | 'lg' }
+const { variante = 'cor', class: cls = '', tamanho = 'md' } = Astro.props;
+const arquivos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/brand/logo*.{svg,png,webp,jpg}', { eager: true });
+const achar = (nome: string) => Object.entries(arquivos).find(([p]) => p.split('/').pop()!.split('.')[0] === nome)?.[1].default;
+const img = variante === 'branco' ? achar('logo-branco') ?? achar('logo') : achar('logo');
+const alturas = { sm: 'h-10', md: 'h-12', lg: 'h-24' };
+const texto = { sm: 'text-xl', md: 'text-2xl', lg: 'text-5xl' };
+---
+{img ? (
+  <Image src={img} alt="Kondor Turismo" class:list={[alturas[tamanho], 'w-auto', cls]} loading="eager" />
+) : (
+  <span class:list={['inline-flex flex-col items-center leading-none font-display select-none', variante === 'branco' ? 'text-white' : 'text-kondor-700', cls]} aria-label="Kondor Turismo">
+    <span class:list={[texto[tamanho], 'font-extrabold tracking-[0.28em] pl-[0.28em]']}>KONDOR</span>
+    <span class:list={['text-[0.42em] font-semibold tracking-[0.42em] pl-[0.42em] mt-[0.25em]', variante === 'branco' ? 'text-kondor-100' : 'text-kondor-500', texto[tamanho]]}>TURISMO</span>
+  </span>
+)}
