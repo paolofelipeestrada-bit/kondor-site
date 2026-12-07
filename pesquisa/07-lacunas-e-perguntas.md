@@ -1,5 +1,11 @@
 # 07 · O que falta e perguntas para a cliente
 
+## Respostas da família (07/12/2026)
+
+- **Domínio:** o Ivan é um amigo que estava fazendo o site. **Decisão: pegar o domínio kondorturismo.com.br com ele e fazer o novo site nesse domínio.**
+- Logo e cores: serão enviados depois.
+- WhatsApp principal: a confirmar com a Cátia.
+
 ## Atualização de 07/12/2026: o que a segunda rodada de pesquisa respondeu
 
 | Item | Resultado |
@@ -25,11 +31,12 @@ A pesquisa pública não conseguiu responder estes pontos. Eles precisam vir da 
 - [ ] O e-mail kondorturismo@gmail.com continua ativo? Querem um e-mail no domínio próprio?
 - [ ] Horário de atendimento da loja
 - [ ] Ainda atendem em Lajeado (Av. Benjamin Constant, 1034)?
-- [ ] Quem é o "parceiro" citado em 2022 (seria o Ivan, titular do domínio)? Há mais pessoas na equipe para apresentar no site?
+- [ ] Quem é o "parceiro" citado em 2022? (O Ivan é amigo que fazia o site.) Há mais pessoas na equipe para apresentar no site?
 - [ ] Números para o site: quantos clientes, viagens, anos de experiência
 
 ## Domínio e técnica
-- [ ] O domínio **kondorturismo.com.br** está em nome de **Ivan Camilo Lasso Cervera**. Quem é ele? A cliente tem acesso ao painel do registro.br? Dá para transferir para o CNPJ da empresa?
+- [x] O domínio está com o Ivan (amigo que fazia o site). Decidido: o novo site vai usar kondorturismo.com.br
+- [ ] Pegar com o Ivan o acesso ao registro.br, ou transferir o domínio para o CNPJ da empresa (39.577.413/0001-79)
 - [ ] A hospedagem antiga (HostGator) foi cancelada? Havia e-mails @kondorturismo.com.br que pararam de funcionar?
 - [ ] Acesso ao registro.br para apontar o DNS
 - [ ] Usam algum sistema de reservas ou de vendas online?
