@@ -44,7 +44,7 @@ const ano = new Date().getFullYear();
   <div class="border-t border-white/10">
     <div class="container-k flex flex-col gap-2 py-6 text-sm text-kondor-300 md:flex-row md:items-center md:justify-between">
       <p>© {ano} {site.nome} · {site.razaoSocial} · CNPJ {site.cnpj}{site.cadastur && ` · Cadastur ${site.cadastur}`}</p>
-      <p>{lojas.map((l) => l.cidade).join(' · ')} · Vale do Taquari · RS</p>
+      <p data-sem-revelar>{lojas.map((l) => l.cidade).join(' · ')} · Vale do Taquari · RS</p>
     </div>
   </div>
 </footer>
