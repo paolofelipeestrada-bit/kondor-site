@@ -14,6 +14,7 @@ const atual = Astro.url.pathname.replace(/\/$/, '');
 ---
 <header id="topo" data-claro={claro ? '' : undefined}
   class="group/h fixed inset-x-0 top-0 z-50 transition-all duration-500 data-[escondido]:-translate-y-full data-[solido]:bg-areia-50/90 data-[solido]:shadow-[0_1px_0_rgba(6,46,42,.08)] data-[solido]:backdrop-blur-xl">
+  <div id="progresso" class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-kondor-400 via-sol to-kondor-400"></div>
   <div class="container-k flex h-20 items-center justify-between gap-6">
     <a href="/" class="relative z-10 shrink-0" aria-label="Kondor Turismo, página inicial">
       <span class="block group-data-[solido]/h:hidden group-data-[claro]/h:hidden"><Logo variante="branco" tamanho="sm" /></span>

@@ -8,10 +8,23 @@ function iniciar() {
   controle = new AbortController();
   const { signal } = controle;
 
+  // Marca automaticamente títulos, textos, listas e cartões para aparecerem ao rolar,
+  // em sequência (um depois do outro) dentro de cada seção.
+  const alvos = 'h2, h3, p, li, article, blockquote, dl, iframe, .eyebrow, .btn, .btn-whats, .btn-outline, .btn-ghost, .btn-primary';
+  document.querySelectorAll<HTMLElement>('main > section:not(:first-child), main article, footer').forEach((sec) => {
+    let i = 0;
+    sec.querySelectorAll<HTMLElement>(alvos).forEach((el) => {
+      if (el.closest('.reveal, .surgir, .marquee, nav, [data-sem-revelar]') ) return;
+      el.classList.add('reveal');
+      if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', `${Math.min(i, 6) * 90}ms`);
+      i++;
+    });
+  });
+
   // Revelar ao rolar
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
   document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => io.observe(el));
   signal.addEventListener('abort', () => io.disconnect());
 
@@ -39,6 +52,7 @@ function iniciar() {
   const camadas = reduz() ? [] : [...document.querySelectorAll<SVGGElement>('[data-depth]')];
   const topo = document.getElementById('topo');
   const flutuante = document.getElementById('whats-flutuante');
+  const progresso = document.getElementById('progresso');
   let ultimo = window.scrollY, pedido = false;
   const quadro = () => {
     pedido = false;
@@ -50,6 +64,8 @@ function iniciar() {
       if (!topo.hasAttribute('data-menu-aberto')) topo.toggleAttribute('data-escondido', descendo);
     }
     flutuante?.toggleAttribute('data-visivel', y > window.innerHeight * 0.6);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progresso?.style.setProperty('--p', String(max > 0 ? y / max : 0));
     ultimo = y;
   };
   quadro();
