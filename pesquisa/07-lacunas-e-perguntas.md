@@ -1,5 +1,15 @@
 # 07 · O que falta e perguntas para a cliente
 
+## Atualização de 07/12/2026: o que a segunda rodada de pesquisa respondeu
+
+| Item | Resultado |
+|---|---|
+| **Domínio kondorturismo.com.br** | ✅ **Existe e está ativo no registro.br.** Foi registrado em **27/10/2020**, o mesmo dia de abertura do CNPJ, e **vence em 27/10/2027**. Está **em nome de uma pessoa física que não é a Cátia: Ivan Camilo Lasso Cervera** (dado público do RDAP do registro.br). Pode ser o "parceiro" citado em 2022 ou quem fez o site antigo. Os servidores de DNS apontam para a **HostGator** (`ns414/ns415.hostgator.com.br`), que **parou de responder por volta de 26/11/2026**. Por isso o site não abre: a hospedagem provavelmente foi cancelada ou venceu. **Para usar o domínio no novo site é preciso falar com o titular**, ou fazer a transferência para a Cátia/CNPJ da empresa no registro.br |
+| Cadastur da agência | ❌ Não aparece no Google. A busca no portal [cadastur.turismo.gov.br](https://cadastur.turismo.gov.br/hotsite/) exige captcha, então tem que ser feita manualmente: pesquisar "Kondor" com o município Santa Clara do Sul/RS. Ou pedir o número para a cliente |
+| Endereço em Lajeado (Av. Benjamin Constant, 1034) | ❌ Nenhuma fonte liga esse endereço à Kondor. Provavelmente era só da primeira fase em Lajeado. Confirmar com a cliente |
+| Destinos nacionais e internacionais | ❌ Nenhum encontrado em fontes públicas. Só existem os roteiros regionais e o pacote para Canasvieiras/SC |
+| Avaliações (Google, TripAdvisor, Reclame Aqui) | ❌ Nenhuma encontrada. Provavelmente não há ficha no Google Maps. **Sugestão: criar o Perfil da Empresa no Google**, porque ajuda muito no SEO local |
+
 A pesquisa pública não conseguiu responder estes pontos. Eles precisam vir da própria Kondor Turismo antes de criar o site.
 
 ## Identidade visual
@@ -15,11 +25,12 @@ A pesquisa pública não conseguiu responder estes pontos. Eles precisam vir da 
 - [ ] O e-mail kondorturismo@gmail.com continua ativo? Querem um e-mail no domínio próprio?
 - [ ] Horário de atendimento da loja
 - [ ] Ainda atendem em Lajeado (Av. Benjamin Constant, 1034)?
-- [ ] Quem é o "parceiro" citado em 2022? Há mais pessoas na equipe para apresentar no site?
+- [ ] Quem é o "parceiro" citado em 2022 (seria o Ivan, titular do domínio)? Há mais pessoas na equipe para apresentar no site?
 - [ ] Números para o site: quantos clientes, viagens, anos de experiência
 
 ## Domínio e técnica
-- [ ] Quem é dono do domínio **kondorturismo.com.br**? (está citado no Facebook, mas não responde)
+- [ ] O domínio **kondorturismo.com.br** está em nome de **Ivan Camilo Lasso Cervera**. Quem é ele? A cliente tem acesso ao painel do registro.br? Dá para transferir para o CNPJ da empresa?
+- [ ] A hospedagem antiga (HostGator) foi cancelada? Havia e-mails @kondorturismo.com.br que pararam de funcionar?
 - [ ] Acesso ao registro.br para apontar o DNS
 - [ ] Usam algum sistema de reservas ou de vendas online?
 

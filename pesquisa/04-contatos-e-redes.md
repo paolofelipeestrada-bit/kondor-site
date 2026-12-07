@@ -21,7 +21,7 @@
 | Instagram | [@kondorturismo](https://www.instagram.com/kondorturismo/) | Canal principal de divulgação, citado em todas as matérias. A bio fala em "viagens regionais, nacionais e internacionais". Não foi possível ler o perfil (o Instagram bloqueia acesso automático) |
 | Threads | [@kondorturismo](https://www.threads.com/@kondorturismo) | "Kondor Turismo \| Agência de Viagem". Repete os posts do Instagram |
 | Facebook | [facebook.com/KondorTurismo](https://www.facebook.com/KondorTurismo/) | Título: "Kondor Turismo \| Santa Clara do Sul RS". Indica o site kondorturismo.com.br |
-| Site | kondorturismo.com.br | **O domínio está citado no Facebook, mas não abriu** (o DNS não resolve). Ou o site está fora do ar ou o domínio não está ativo. **Ver com a cliente se ela é dona do domínio**: pode ser o endereço do novo site |
+| Site | kondorturismo.com.br | Domínio **ativo até 27/10/2027**, registrado em 27/10/2020 em nome de pessoa física (Ivan Camilo Lasso Cervera, não a Cátia). A hospedagem na HostGator parou de responder em nov/2026, por isso o site está fora do ar. Ver detalhes em 07-lacunas-e-perguntas.md |
 | LinkedIn | Perfil pessoal de Cátia Kolling | Bloqueado para leitura automática |
 
 ## Linguagem usada nos posts (tom de voz)
