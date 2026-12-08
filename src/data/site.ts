@@ -7,8 +7,14 @@ export const site = {
   // WhatsApp principal (confirmado com a família em 08/12/2026)
   whatsapp: '5551998403734',
   telefoneExibicao: '(51) 99840-3734',
-  // Telefones do folheto Viagens Mensais 2026/2027 e do cadastro da loja de Encantado
-  telefones: ['(51) 99840-3734', '(51) 99181-0260', '(51) 99276-1066', '(51) 98916-7180', '(51) 99838-6240'],
+  // Telefones da equipe (confirmados com a Cátia em 08/12/2026).
+  // (51) 99276-1066 fica de fora até a nova pessoa ser contratada.
+  telefones: [
+    { numero: '(51) 99840-3734', nome: 'Cátia' },
+    { numero: '(51) 99181-0260', nome: 'Kathieli' },
+    { numero: '(51) 98916-7180', nome: 'Marciane' },
+    { numero: '(51) 99343-1581', nome: 'Loja de Encantado' },
+  ],
   email: 'kondorturismo@gmail.com',
   instagram: 'https://www.instagram.com/kondorturismo/',
   instagramUser: '@kondorturismo',
@@ -37,6 +43,7 @@ export const todasLojas = [
     cidade: 'Santa Clara do Sul',
     uf: 'RS',
     cep: '95915-000',
+    telefone: '',
     razaoSocial: 'Catia Kolling e Serviços Ltda',
     cnpj: '39.577.413/0001-79', // também é o número do Cadastur (válido até 15/04/2027)
     principal: true,
@@ -48,6 +55,7 @@ export const todasLojas = [
     cidade: 'Encantado',
     uf: 'RS',
     cep: '95960-000',
+    telefone: '(51) 99343-1581',
     razaoSocial: 'Kondor Viagens Ltda',
     cnpj: '61.050.272/0001-90', // também é o número do Cadastur (válido até 31/07/2027)
     principal: false,

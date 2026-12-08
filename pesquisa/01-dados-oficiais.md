@@ -15,7 +15,7 @@ Consulta pública do CNPJ feita em 07/12/2026 pela BrasilAPI e pela ReceitaWS. A
 | **Regime** | Foi MEI de 27/10/2020 a 31/12/2024. Optante pelo Simples Nacional desde 01/01/2026. |
 | **Sócia-administradora** | Cátia Kolling (faixa etária de 41 a 50 anos; entrada no quadro registrada em 31/01/2025, quando a empresa deixou de ser MEI) |
 | **Endereço** | Rua Coronel José Diel, 485, Sala 01, Centro, Santa Clara do Sul/RS, CEP 95915-000 |
-| **Telefone cadastrado** | (51) 9838-6240 (é o celular (51) 9 9838-6240) |
+| **Telefone cadastrado** | (51) 9838-6240 (é o celular (51) 9 9838-6240, particular da Cátia, não usar no site) |
 | **E-mail cadastrado** | kondorturismo@gmail.com (aparece na ReceitaWS) |
 | **Código IBGE do município** | 4316758 |
 

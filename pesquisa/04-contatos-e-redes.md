@@ -7,10 +7,10 @@
 | Endereço | Rua Coronel José Diel, 485, Sala 01, Centro, Santa Clara do Sul/RS, CEP 95915-000 | Receita Federal, Facebook, Econodata |
 | Celular / WhatsApp | **(51) 9 9840-3734** | Anúncios de 2024 e 2025 (o mais usado) |
 | Celular / WhatsApp | **(51) 9 9181-0260** | Anúncios de ago/2024 a 2025 |
-| Celular | (51) 9 9838-6240 | Receita Federal e matéria de 2022 |
+| Celular | (51) 9 9838-6240 | **Particular da Cátia. Não usar no site** (aparece na Receita e numa matéria de 2022) |
 | E-mail | kondorturismo@gmail.com | ReceitaWS (cadastro da Receita) |
 
-> ⚠️ **Confirmar com a cliente** qual número é o WhatsApp principal para o botão do site.
+> ✅ **Confirmado com a Cátia (08/12/2026):** (51) 99840-3734 Cátia (principal) · (51) 99181-0260 Kathieli · (51) 98916-7180 Marciane · (51) 99343-1581 loja de Encantado · (51) 99276-1066 reservado para nova contratação · (51) 99838-6240 particular, fora do site.
 
 > ⚠️ **Endereço antigo:** algumas matérias do Grupo A Hora citam a **Avenida Benjamin Constant, 1034, Lajeado**. Pode ser o endereço da primeira sede, em Lajeado. Confirmar se ainda existe algum ponto em Lajeado.
 

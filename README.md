@@ -40,7 +40,7 @@ npm run build    # gera o site final em dist/
 - **Fundadora, diretora e guia:** Cátia Kolling. Professora, técnica em Guia de Turismo pelo Senac, com registro no Cadastur e mais de 15 anos no turismo.
 - **História:** nasceu em Lajeado em 2018. Em 17/08/2022 inaugurou a sede em Santa Clara do Sul, onde é a **primeira agência de viagens da cidade**.
 - **Endereço:** Rua Coronel José Diel, 485, Sala 01, Centro, Santa Clara do Sul/RS, CEP 95915-000
-- **Contatos:** (51) 9 9840-3734 · (51) 9 9181-0260 · (51) 9 9838-6240 · kondorturismo@gmail.com · Instagram [@kondorturismo](https://www.instagram.com/kondorturismo/)
+- **Contatos:** (51) 9 9840-3734 (Cátia) · (51) 9 9181-0260 (Kathieli) · (51) 9 8916-7180 (Marciane) · (51) 9 9343-1581 (loja de Encantado) · kondorturismo@gmail.com · Instagram [@kondorturismo](https://www.instagram.com/kondorturismo/)
 - **O que faz:** viagens regionais, nacionais e internacionais; excursões em grupo; bate-voltas no Vale do Taquari (Encantado e o Cristo Protetor, por exemplo); caminhadas turísticas; turismo receptivo.
 - **Frase da dona:** "As pessoas estão procurando o Vale. Cabe a nós, guias, transformar a visita em uma vivência."
 
