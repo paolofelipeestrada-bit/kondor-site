@@ -10,7 +10,9 @@ const roteiros = defineCollection({
     resumo: z.string(),
     data: z.coerce.date(),
     dataFim: z.coerce.date().optional(),
-    saida: z.string().default('Santa Clara do Sul, com passagem por Lajeado'),
+    saida: z.string().optional(),
+    duracao: z.string().optional(),      // ex.: "3 noites", "bate-volta"
+    pagamento: z.string().optional(),    // ex.: "Em até 4x sem juros no cartão"
     horario: z.string().optional(),
     preco: z.number().optional(),
     precoAPartirDe: z.boolean().default(false),

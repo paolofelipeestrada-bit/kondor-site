@@ -1,5 +1,5 @@
 export const experiencias = [
-  { icone: 'onibus', titulo: 'Passeios no Vale', texto: 'Bate-voltas pelo Vale do Taquari: Cristo Protetor, cidades históricas, chocolates, vinícolas e paisagens que ficam do lado de casa.', categoria: 'passeio' },
+  { icone: 'onibus', titulo: 'Passeios e bate-voltas', texto: 'Um dia inteiro de passeio, perto de casa: Vale do Taquari, Serra Gaúcha, Natal Luz, parques, vinícolas e cidades históricas.', categoria: 'passeio' },
   { icone: 'bota', titulo: 'Caminhadas e natureza', texto: 'Trilhas guiadas pelo interior, entre figueiras centenárias, cascatas e mirantes, com café colonial no final.', categoria: 'caminhada' },
   { icone: 'grupo', titulo: 'Excursões em grupo', texto: 'Praia, serra e destinos especiais com transporte turístico, serviço de bordo e guia do começo ao fim.', categoria: 'excursao' },
   { icone: 'aviao', titulo: 'Nacionais e internacionais', texto: 'Viagens sob medida para o Brasil e o mundo, com o cuidado de quem planeja cada detalhe junto com você.', categoria: 'viagem' },
@@ -41,8 +41,8 @@ export const passos = [
 ];
 
 export const categoriasNome: Record<string, string> = {
-  passeio: 'Passeio no Vale',
+  passeio: 'Bate-volta',
   caminhada: 'Caminhada',
   excursao: 'Excursão',
-  viagem: 'Viagem',
+  viagem: 'Aéreos e internacionais',
 };

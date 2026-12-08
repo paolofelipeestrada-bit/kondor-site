@@ -9,7 +9,7 @@ const { variante = 'cor', class: cls = '', tamanho = 'md' } = Astro.props;
 const arquivos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/brand/logo*.{svg,png,webp,jpg}', { eager: true });
 const achar = (nome: string) => Object.entries(arquivos).find(([p]) => p.split('/').pop()!.split('.')[0] === nome)?.[1].default;
 const img = variante === 'branco' ? achar('logo-branco') ?? achar('logo') : achar('logo');
-const alturas = { sm: 'h-10', md: 'h-12', lg: 'h-24' };
+const alturas = { sm: 'h-14 sm:h-[4.25rem]', md: 'h-20 sm:h-24', lg: 'h-28' };
 const texto = { sm: 'text-xl', md: 'text-2xl', lg: 'text-5xl' };
 ---
 {img ? (

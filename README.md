@@ -2,7 +2,7 @@
 
 Repositório do futuro site da **Kondor Turismo**, agência de viagens de **Santa Clara do Sul/RS (Vale do Taquari)**.
 
-> Fase atual: **primeira versão do visual** (Astro + Tailwind). Os roteiros estão vazios por enquanto.
+> No ar em https://kondorturismo.vercel.app/ (Astro + Tailwind). Roteiros cadastrados a partir do folheto "Viagens mensais 2026 e 2027".
 
 ## Como rodar o site
 
@@ -23,9 +23,11 @@ npm run build    # gera o site final em dist/
 | Cores e fontes | `src/styles/global.css` |
 
 ## Pendências do site
-- [ ] Logo oficial em arquivo (hoje aparece o nome escrito)
+- [x] Logo oficial em arquivo
 - [ ] Fotos reais (hoje há ilustrações do Vale no lugar)
-- [ ] Confirmar o WhatsApp principal e o número do Cadastur
+- [x] WhatsApp principal confirmado: (51) 9 9840-3734
+- [ ] Número do Cadastur
+- [ ] Fotos dos roteiros em resolução maior (as do folheto são pequenas)
 - [ ] Hospedagem (Vercel) + domínio kondorturismo.com.br (com o Ivan)
 - [ ] Reconstrução diária do site (para roteiros vencidos sumirem)
 - [ ] Atualização automática dos roteiros (Instagram ou painel), a decidir com a Cátia

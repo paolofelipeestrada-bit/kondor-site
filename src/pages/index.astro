@@ -8,7 +8,8 @@ import { site, whatsappLink } from '../data/site';
 import { experiencias, diferenciais, inclusos, lugares, passos } from '../data/conteudo';
 import { proximosRoteiros } from '../data/roteiros';
 
-const roteiros = (await proximosRoteiros()).slice(0, 3);
+// Um card por roteiro (ex.: Natal Luz com duas datas aparece uma vez só)
+const roteiros = (await proximosRoteiros()).filter((r, i, a) => a.findIndex((x) => x.data.titulo === r.data.titulo) === i).slice(0, 3);
 const anos = new Date().getFullYear() - site.desde;
 const palavras1 = ['O', 'amor', 'por', 'viajar'];
 const palavras2 = ['virou', 'Kondor.'];

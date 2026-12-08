@@ -9,10 +9,12 @@ titulo: Tour por Encantado e Cristo Protetor
 resumo: Uma tarde no Vale com a maior estátua de Jesus do Brasil, Lagoa da Garibaldi e chocolates.
 data: 2027-03-20            # dia da saída (AAAA-MM-DD)
 # dataFim: 2027-03-23       # só para viagens de mais de um dia
-horario: "12h30"
-saida: Santa Clara do Sul, com passagem por Lajeado
+horario: "12h30"            # opcional
+duracao: "Bate-volta"       # ex.: "3 noites", "5 dias"
+saida: Santa Clara do Sul, com passagem por Lajeado   # opcional (deixe fora em viagens aéreas)
 preco: 60
-precoAPartirDe: false       # true mostra "A partir de"
+precoAPartirDe: false       # true mostra "A partir de". Sem preço, o site mostra "Consulte valores"
+pagamento: "Em até 4x sem juros no cartão"   # opcional
 categoria: passeio          # passeio | caminhada | excursao | viagem
 inclui: ["Transporte turístico", "Serviço de bordo", "Guia Cadastur", "Ingressos"]
 imagem: /fotos/encantado.jpg  # foto em public/fotos/

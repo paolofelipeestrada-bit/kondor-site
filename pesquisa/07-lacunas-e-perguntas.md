@@ -3,8 +3,9 @@
 ## Respostas da família (07/12/2026)
 
 - **Domínio:** o Ivan é um amigo que estava fazendo o site. **Decisão: pegar o domínio kondorturismo.com.br com ele e fazer o novo site nesse domínio.**
-- Logo e cores: serão enviados depois.
-- WhatsApp principal: a confirmar com a Cátia.
+- Logo: recebida (versões colorida e branca, em `src/assets/brand/`).
+- WhatsApp principal: **(51) 9 9840-3734** (confirmado em 08/12/2026).
+- Roteiros 2026/2027: recebidos o folheto "Viagens mensais" e o calendário interno.
 
 ## Atualização de 07/12/2026: o que a segunda rodada de pesquisa respondeu
 
