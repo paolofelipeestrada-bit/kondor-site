@@ -3,8 +3,8 @@ export const site = {
   nome: 'Kondor Turismo',
   slogan: 'O amor por viajar virou Kondor.',
   descricao:
-    'Agência de viagens em Santa Clara do Sul (RS). Passeios no Vale do Taquari, caminhadas, excursões em grupo e viagens nacionais e internacionais com guia Cadastur.',
-  // TODO: confirmar com a Cátia qual é o WhatsApp principal
+    'Agência de viagens em Santa Clara do Sul e Encantado (RS). Passeios no Vale do Taquari, caminhadas, excursões em grupo e viagens nacionais e internacionais com guia Cadastur.',
+  // WhatsApp principal (confirmado com a família em 08/12/2026)
   whatsapp: '5551998403734',
   telefoneExibicao: '(51) 99840-3734',
   telefones: ['(51) 99840-3734', '(51) 99181-0260'],
@@ -21,7 +21,9 @@ export const site = {
   },
   cnpj: '39.577.413/0001-79',
   razaoSocial: 'Catia Kolling e Serviços Ltda',
-  cadastur: '', // TODO: número do Cadastur da agência
+  // Cadastur: o número de agência é o próprio CNPJ (certificados válidos até 2027)
+  cadastur: '39.577.413/0001-79',
+  guia: { nome: 'Cátia Kolling', cadastur: '21.785635.49-4' }, // Cadastur de guia, válido até 10/10/2027
   desde: 2018,
 };
 
@@ -34,15 +36,19 @@ export const todasLojas = [
     cidade: 'Santa Clara do Sul',
     uf: 'RS',
     cep: '95915-000',
+    razaoSocial: 'Catia Kolling e Serviços Ltda',
+    cnpj: '39.577.413/0001-79', // também é o número do Cadastur (válido até 15/04/2027)
     principal: true,
   },
   {
     nome: 'Encantado',
-    rua: '', // TODO: endereço da loja de Encantado
-    bairro: '',
+    rua: 'Rua Padre Anchieta, 1327 · Sala 1',
+    bairro: 'Centro',
     cidade: 'Encantado',
     uf: 'RS',
-    cep: '',
+    cep: '95960-000',
+    razaoSocial: 'Kondor Viagens Ltda',
+    cnpj: '61.050.272/0001-90', // também é o número do Cadastur (válido até 31/07/2027)
     principal: false,
   },
 ];

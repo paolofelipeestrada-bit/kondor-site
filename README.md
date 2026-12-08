@@ -26,7 +26,9 @@ npm run build    # gera o site final em dist/
 - [x] Logo oficial em arquivo
 - [ ] Fotos reais (hoje há ilustrações do Vale no lugar)
 - [x] WhatsApp principal confirmado: (51) 9 9840-3734
-- [ ] Número do Cadastur
+- [x] Cadastur: agências 39.577.413/0001-79 e 61.050.272/0001-90 (o número é o CNPJ) · guia Cátia Kolling 21.785635.49-4
+- [x] Loja de Encantado: Rua Padre Anchieta, 1327, Sala 1, Centro (Kondor Viagens Ltda)
+- [ ] Renovar os Cadastur antes de vencer: agência Santa Clara 15/04/2027 · Kondor Viagens 31/07/2027 · guia 10/10/2027
 - [ ] Fotos dos roteiros em resolução maior (as do folheto são pequenas)
 - [ ] Hospedagem (Vercel) + domínio kondorturismo.com.br (com o Ivan)
 - [ ] Reconstrução diária do site (para roteiros vencidos sumirem)

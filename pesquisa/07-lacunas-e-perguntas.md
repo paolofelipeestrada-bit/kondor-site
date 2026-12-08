@@ -5,6 +5,11 @@
 - **Domínio:** o Ivan é um amigo que estava fazendo o site. **Decisão: pegar o domínio kondorturismo.com.br com ele e fazer o novo site nesse domínio.**
 - Logo: recebida (versões colorida e branca, em `src/assets/brand/`).
 - WhatsApp principal: **(51) 9 9840-3734** (confirmado em 08/12/2026).
+- **Cadastur** (certificados recebidos em 08/12/2026):
+  - Agência Catia Kolling e Serviços Ltda · 39.577.413/0001-79 · válido de 15/04/2025 a 15/04/2027
+  - Agência **Kondor Viagens Ltda** · 61.050.272/0001-90 · válido de 31/07/2025 a 31/07/2027
+  - Guia de turismo Cátia Kolling · 21.785635.49-4 · válido de 10/10/2022 a 10/10/2027
+- **Segunda empresa / loja de Encantado:** Kondor Viagens Ltda (nome fantasia Kondor Viagens e Serviços), aberta em 28/05/2025, sócia única Cátia Kolling, na Rua Padre Anchieta, 1327, Sala 1, Centro, Encantado/RS, CEP 95960-000 (dados públicos da Receita, em `dados/cnpj-61050272000190-brasilapi.json`).
 - Roteiros 2026/2027: recebidos o folheto "Viagens mensais" e o calendário interno.
 
 ## Atualização de 07/12/2026: o que a segunda rodada de pesquisa respondeu
