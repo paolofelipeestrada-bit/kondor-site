@@ -7,7 +7,8 @@ export const site = {
   // WhatsApp principal (confirmado com a família em 08/12/2026)
   whatsapp: '5551998403734',
   telefoneExibicao: '(51) 99840-3734',
-  telefones: ['(51) 99840-3734', '(51) 99181-0260'],
+  // Telefones do folheto Viagens Mensais 2026/2027 e do cadastro da loja de Encantado
+  telefones: ['(51) 99840-3734', '(51) 99181-0260', '(51) 99276-1066', '(51) 98916-7180', '(51) 99838-6240'],
   email: 'kondorturismo@gmail.com',
   instagram: 'https://www.instagram.com/kondorturismo/',
   instagramUser: '@kondorturismo',

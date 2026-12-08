@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Paisagem from '../../components/Paisagem.astro';
 import Icon from '../../components/Icon.astro';
 import { whatsappLink } from '../../data/site';
 import { categoriasNome } from '../../data/conteudo';
@@ -24,7 +25,7 @@ const msg = `Olá! Tenho interesse no roteiro "${r.titulo}" (${fmt.format(r.data
       <div class="mt-6 grid gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
           <div class="aspect-[16/10] overflow-hidden rounded-[2rem] bg-gradient-to-br from-kondor-500 to-kondor-900">
-            {r.imagem && <img src={r.imagem} alt={r.titulo} class="size-full object-cover" />}
+            {r.imagem ? <img src={r.imagem} alt={r.titulo} class="size-full object-cover" /> : <Paisagem class="size-full" />}
           </div>
           <p class="eyebrow mt-10">{categoriasNome[r.categoria]}</p>
           <h1 class="mt-2 text-4xl font-black text-kondor-950 sm:text-5xl">{r.titulo}</h1>

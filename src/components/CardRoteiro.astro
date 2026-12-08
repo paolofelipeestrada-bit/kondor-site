@@ -1,4 +1,5 @@
 ---
+import Paisagem from './Paisagem.astro';
 import Icon from './Icon.astro';
 import { categoriasNome } from '../data/conteudo';
 import type { CollectionEntry } from 'astro:content';
@@ -11,7 +12,7 @@ const selo = { abertas: null, ultimas: 'Últimas vagas', esgotado: 'Esgotado' }[
 ---
 <a href={`/roteiros/${roteiro.id}`} class="group flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-lg shadow-kondor-900/5 ring-1 ring-kondor-100 transition duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-kondor-900/10">
   <div class="relative aspect-[4/3] overflow-hidden bg-kondor-100">
-    {r.imagem ? <img src={r.imagem} alt="" loading="lazy" decoding="async" class="size-full object-cover transition duration-700 group-hover:scale-105" /> : <div class="size-full bg-gradient-to-br from-kondor-500 to-kondor-800" />}
+    {r.imagem ? <img src={r.imagem} alt="" loading="lazy" decoding="async" class="size-full object-cover transition duration-700 group-hover:scale-105" /> : <Paisagem class="size-full transition duration-700 group-hover:scale-105" />}
     <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-display text-xs font-extrabold uppercase tracking-wider text-kondor-800 backdrop-blur">{categoriasNome[r.categoria]}</span>
     {selo && <span class:list={['absolute right-4 top-4 rounded-full px-3 py-1 font-display text-xs font-extrabold uppercase', r.situacao === 'esgotado' ? 'bg-kondor-950 text-white' : 'bg-sol text-kondor-950']}>{selo}</span>}
   </div>
