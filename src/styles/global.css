@@ -134,3 +134,11 @@
   .k-bando { display: none; }
   .marquee { overflow-x: auto; }
 }
+
+/* Texto livre dos roteiros (markdown) */
+@layer base {
+  .prose-k ul { list-style: disc; padding-left: 1.25rem; }
+  .prose-k ul li + li { margin-top: .35rem; }
+  .prose-k li::marker { color: var(--color-kondor-500); }
+  .prose-k strong { color: var(--color-kondor-900); font-weight: 800; }
+}
