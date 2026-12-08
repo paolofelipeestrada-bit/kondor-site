@@ -1,21 +1,20 @@
 export const experiencias = [
   { icone: 'onibus', titulo: 'Passeios e bate-voltas', texto: 'Um dia inteiro de passeio, perto de casa: Vale do Taquari, Serra Gaúcha, Natal Luz, parques, vinícolas e cidades históricas.', categoria: 'passeio' },
   { icone: 'bota', titulo: 'Caminhadas e natureza', texto: 'Trilhas guiadas pelo interior, entre figueiras centenárias, cascatas e mirantes, com café colonial no final.', categoria: 'caminhada' },
-  { icone: 'grupo', titulo: 'Excursões em grupo', texto: 'Praia, serra e destinos especiais com transporte turístico, serviço de bordo e guia do começo ao fim.', categoria: 'excursao' },
+  { icone: 'grupo', titulo: 'Excursões em grupo', texto: 'Praia, serra e destinos especiais de ônibus, com a turma toda junta e muita história para contar na volta.', categoria: 'excursao' },
   { icone: 'aviao', titulo: 'Nacionais e internacionais', texto: 'Viagens sob medida para o Brasil e o mundo, com o cuidado de quem planeja cada detalhe junto com você.', categoria: 'viagem' },
 ] as const;
 
 export const diferenciais = [
-  { icone: 'escudo', titulo: 'Guia Cadastur', texto: 'Guiamento profissional, registrado no Ministério do Turismo e formado pelo Senac.' },
+  { icone: 'escudo', titulo: 'Guia Cadastur', texto: 'Guiamento profissional, com registro no Ministério do Turismo.' },
   { icone: 'coracao', titulo: 'Atendimento de perto', texto: 'Quem planeja a viagem é quem viaja com você. Nada de call center.' },
-  { icone: 'estrela', titulo: 'Pioneira na cidade', texto: 'A primeira agência de viagens de Santa Clara do Sul, desde 2022 na cidade.' },
-  { icone: 'check', titulo: 'Tudo organizado', texto: 'Transporte, ingressos, refeições e roteiro: você só aproveita.' },
+  { icone: 'pin', titulo: 'Duas lojas no Vale', texto: 'Em Santa Clara do Sul e em Encantado. Passe para um café e um dedo de prosa.' },
+  { icone: 'check', titulo: 'Tudo organizado', texto: 'Do primeiro contato até a volta para casa, cada detalhe fica com a gente.' },
 ];
 
 export const inclusos = [
   { icone: 'onibus', texto: 'Transporte turístico' },
   { icone: 'bandeja', texto: 'Serviço de bordo' },
-  { icone: 'escudo', texto: 'Guia Cadastur' },
   { icone: 'ingresso', texto: 'Ingressos' },
   { icone: 'talheres', texto: 'Refeições' },
   { icone: 'cama', texto: 'Hospedagem' },
@@ -36,8 +35,8 @@ export const lugares = [
 export const passos = [
   { n: '01', titulo: 'Escolha', texto: 'Veja os próximos roteiros ou conte o que você sonha.' },
   { n: '02', titulo: 'Chame no WhatsApp', texto: 'Tire dúvidas direto com a gente, sem robô.' },
-  { n: '03', titulo: 'Garanta sua vaga', texto: 'Confirme sua reserva direto com a gente.' },
-  { n: '04', titulo: 'Viaje tranquilo', texto: 'A gente cuida de tudo. Você só aproveita.' },
+  { n: '03', titulo: 'Garanta sua vaga', texto: 'Confirme a reserva e receba todas as informações da viagem.' },
+  { n: '04', titulo: 'Viaje tranquilo', texto: 'Agora é só arrumar a mala e aproveitar.' },
 ];
 
 export const categoriasNome: Record<string, string> = {
