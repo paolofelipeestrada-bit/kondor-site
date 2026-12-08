@@ -23,13 +23,13 @@ export const inclusos = [
 
 // Lugares que a Kondor já levou grupos (fonte: imprensa regional 2024–2025)
 export const lugares = [
-  { nome: 'Cristo Protetor', local: 'Encantado · RS', detalhe: 'A maior estátua de Jesus do Brasil, com 43,5 m' },
+  { nome: 'Cristo Protetor', local: 'Encantado · RS', detalhe: 'A maior estátua de Jesus do Brasil, com 43,5 m', foto: '/fotos/galeria/cristo-protetor.webp' },
   { nome: 'Figueira Centenária', local: 'Santa Clara do Sul · RS', detalhe: 'Quase 500 anos, 18 m de altura e trilha até três cascatas' },
-  { nome: 'Parque Witeck', local: 'Novo Cabrais · RS', detalhe: '70 hectares com plantas dos cinco continentes' },
+  { nome: 'Parque Witeck', local: 'Novo Cabrais · RS', detalhe: '70 hectares com plantas dos cinco continentes', foto: '/fotos/roteiros/parque-witeck.webp' },
   { nome: 'Aqueduto de Candelária', local: 'Candelária · RS', detalhe: '79 arcos de pedra do século XIX' },
   { nome: 'Recanto Três Arroios', local: 'Santa Clara do Sul · RS', detalhe: 'Cascata, fazendinha e passeio de carroça' },
   { nome: 'Lagoa da Garibaldi', local: 'Encantado · RS', detalhe: 'Cartão-postal do Vale do Taquari' },
-  { nome: 'Canasvieiras', local: 'Florianópolis · SC', detalhe: 'Mar calmo e areia clara no norte da ilha' },
+  { nome: 'Canasvieiras', local: 'Florianópolis · SC', detalhe: 'Mar calmo e areia clara no norte da ilha', foto: '/fotos/roteiros/canasvieiras.webp' },
   { nome: 'Divine Chocolates', local: 'Encantado · RS', detalhe: 'Um final de passeio doce' },
 ];
 
@@ -46,3 +46,16 @@ export const categoriasNome: Record<string, string> = {
   excursao: 'Excursão',
   viagem: 'Aéreos e internacionais',
 };
+
+// Fotos reais das viagens da Kondor (pasta de fotos do Google Drive, dez/2026)
+export const galeria = [
+  { foto: '/fotos/galeria/cambara.webp', legenda: 'Cânions de Cambará do Sul', classe: 'sm:col-span-2 sm:row-span-2' },
+  { foto: '/fotos/galeria/cristo-protetor.webp', legenda: 'Cristo Protetor, Encantado', classe: 'sm:col-span-2' },
+  { foto: '/fotos/galeria/maria-fumaca.webp', legenda: 'Maria Fumaça, Serra Gaúcha', classe: '' },
+  { foto: '/fotos/galeria/peru.webp', legenda: 'Machu Picchu, Peru', classe: '' },
+  { foto: '/fotos/galeria/rio-do-boi.webp', legenda: 'Trilha do Rio do Boi', classe: 'sm:row-span-2' },
+  { foto: '/fotos/galeria/urubici.webp', legenda: 'Urubici, Serra Catarinense', classe: 'sm:row-span-2' },
+  { foto: '/fotos/galeria/foz.webp', legenda: 'Foz do Iguaçu', classe: '' },
+  { foto: '/fotos/galeria/caminhada.webp', legenda: 'Caminhada no interior', classe: '' },
+  { foto: '/fotos/galeria/loja-encantado.webp', legenda: 'Loja nova em Encantado', classe: 'sm:col-span-2' },
+];

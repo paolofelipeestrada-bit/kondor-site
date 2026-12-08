@@ -7,6 +7,7 @@ duracao: "2 noites"
 saida: "Santa Clara do Sul, com passagem por Lajeado"
 categoria: excursao
 inclui: ["Hospedagem", "Todas as refeições"]
+imagem: /fotos/roteiros/termas-romanas.webp
 situacao: abertas
 ---
 

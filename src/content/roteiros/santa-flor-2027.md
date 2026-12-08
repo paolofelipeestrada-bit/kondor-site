@@ -5,6 +5,7 @@ data: 2027-09-23
 dataFim: 2027-09-26
 duracao: "4 dias"
 categoria: passeio
+imagem: /fotos/roteiros/santa-clara.webp
 situacao: abertas
 ---
 
