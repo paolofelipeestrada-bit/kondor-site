@@ -80,17 +80,6 @@ function iniciar() {
   const progresso = document.getElementById('progresso');
   const animar = reduz() ? [] : [...document.querySelectorAll<HTMLElement>('[data-expandir], [data-desenhar], [data-parallax], [data-faixa]')];
 
-  // Inclinação 3D que segue o mouse (só em computador)
-  if (window.matchMedia('(hover: hover)').matches && !reduz()) {
-    document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        el.style.setProperty('--ry', `${x * 14}deg`); el.style.setProperty('--rx', `${-y * 14}deg`);
-      }, { signal });
-      el.addEventListener('pointerleave', () => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); }, { signal });
-    });
-  }
   let ultimo = window.scrollY, pedido = false;
   const quadro = () => {
     pedido = false;

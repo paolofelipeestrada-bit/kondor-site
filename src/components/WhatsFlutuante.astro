@@ -3,8 +3,7 @@ import Icon from './Icon.astro';
 import { whatsappLink } from '../data/site';
 ---
 <a id="whats-flutuante" href={whatsappLink()} target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"
-  class="group fixed hidden sm:flex translate-y-24 opacity-0 data-[visivel]:translate-y-0 data-[visivel]:opacity-100 duration-500 bottom-5 right-5 z-40 items-center gap-3 rounded-full bg-whats p-4 text-kondor-950 shadow-xl shadow-kondor-950/20 transition hover:scale-105 sm:bottom-7 sm:right-7">
-  <span class="absolute inset-0 -z-10 animate-ping rounded-full bg-whats/40 [animation-duration:2.5s]"></span>
+  class="group fixed hidden sm:flex translate-y-24 opacity-0 data-[visivel]:translate-y-0 data-[visivel]:opacity-100 duration-500 bottom-5 right-5 z-40 items-center gap-3 rounded-full bg-whats p-4 text-kondor-950 shadow-[0_8px_24px_rgba(6,46,42,.18)] transition-[transform,opacity,background-color] hover:bg-[#1fc15a] sm:bottom-7 sm:right-7">
   <Icon nome="whatsapp" class="size-7" />
   <span class="hidden max-w-0 overflow-hidden whitespace-nowrap font-display font-extrabold transition-all duration-500 group-hover:max-w-40 sm:inline">Fale com a gente</span>
 </a>
