@@ -4,7 +4,7 @@
 // para não passar por cima do texto. O avião acompanha a altura da tela.
 import Icon from './Icon.astro';
 ---
-<div id="voo" class="pointer-events-none absolute left-0 top-0 z-30 hidden" aria-hidden="true">
+<div id="voo" class="pointer-events-none absolute left-0 top-0 z-30 hidden overflow-hidden" aria-hidden="true">
   <svg class="absolute left-0 top-0 overflow-visible" fill="none">
     <path class="voo-trilha" stroke="currentColor" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round" />
     <path class="voo-rastro" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
@@ -52,7 +52,7 @@ import Icon from './Icon.astro';
       const pad = ref ? parseFloat(getComputedStyle(ref).paddingLeft) : 32;
       const esquerda = ref ? ref.getBoundingClientRect().left + pad : 100;
       // Telas largas: no meio da margem. Celular e tablet: colado na borda.
-      const xE = esquerda >= 72 ? Math.max(36, esquerda / 2) : 14;
+      const xE = esquerda >= 72 ? Math.max(36, esquerda / 2) : 18;
       const xD = vw - xE;
 
       const principal = document.querySelector('main');
