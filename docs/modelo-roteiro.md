@@ -17,7 +17,7 @@ precoAPartirDe: false       # true mostra "A partir de". Sem preço, o site most
 pagamento: "Em até 4x sem juros no cartão"   # opcional
 categoria: passeio          # passeio | caminhada | excursao | viagem
 inclui: ["Transporte turístico", "Serviço de bordo", "Guia Cadastur", "Ingressos"]
-imagem: /fotos/encantado.jpg  # foto em public/fotos/
+imagem: /fotos/roteiros/encantado.webp  # foto em public/fotos/roteiros/; depois rode python3 scripts/otimizar-fotos.py
 situacao: abertas           # abertas | ultimas | esgotado
 destaque: true
 ---

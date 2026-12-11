@@ -24,7 +24,7 @@ npm run build    # gera o site final em dist/
 
 ## Pendências do site
 - [x] Logo oficial em arquivo
-- [x] Fotos reais: pasta do Google Drive da Kondor (uma por destino). Fotos em `public/fotos/`
+- [x] Fotos reais: pasta do Google Drive da Kondor (uma por destino). Fotos em `public/fotos/` (em `.webp`). Depois de adicionar fotos, rode `python3 scripts/otimizar-fotos.py` para gerar as versões menores
 - [x] WhatsApp principal confirmado: (51) 9 9840-3734
 - [x] Cadastur: agências 39.577.413/0001-79 e 61.050.272/0001-90 (o número é o CNPJ) · guia Cátia Kolling 21.785635.49-4
 - [x] Loja de Encantado: Rua Padre Anchieta, 1327, Sala 1, Centro (Kondor Viagens Ltda)
