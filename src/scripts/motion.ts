@@ -106,10 +106,6 @@ function iniciar() {
         el.style.transform = `translateX(${((r.top - vh) * Number(el.dataset.faixa)).toFixed(1)}px)`;
       }
     }
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const raiz = document.documentElement;
-    raiz.style.setProperty('--p', (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0).toFixed(4));
-    if (Math.abs(y - ultimo) > 2) raiz.toggleAttribute('data-voltando', y < ultimo);
     ultimo = y;
   };
   quadro();

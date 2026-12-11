@@ -1,5 +1,5 @@
 ---
-// Avião que voa por uma rota em curvas ao longo da página (telas largas).
+// Avião que voa por uma rota em curvas ao longo da página.
 // A rota corre pelas margens e cruza de lado nos espaços entre as seções,
 // para não passar por cima do texto. O avião acompanha a altura da tela.
 import Icon from './Icon.astro';
@@ -9,9 +9,9 @@ import Icon from './Icon.astro';
     <path class="voo-trilha" stroke="currentColor" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round" />
     <path class="voo-rastro" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
   </svg>
-  <span class="voo-destino absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-kondor-700 shadow-[0_2px_8px_rgba(6,46,42,.25)] ring-1 ring-kondor-100"><Icon nome="pin" class="size-6" /></span>
-  <span class="voo-aviao absolute left-0 top-0 grid size-16 place-items-center rounded-full bg-white text-kondor-700 shadow-[0_8px_24px_rgba(6,46,42,.28)] ring-1 ring-kondor-100">
-    <Icon nome="aviao" class="voo-icone size-9" />
+  <span class="voo-destino absolute grid size-8 min-[1360px]:size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-kondor-700 shadow-[0_2px_8px_rgba(6,46,42,.25)] ring-1 ring-kondor-100"><Icon nome="pin" class="size-4 min-[1360px]:size-6" /></span>
+  <span class="voo-aviao absolute left-0 top-0 grid size-11 min-[1360px]:size-16 place-items-center rounded-full bg-white text-kondor-700 shadow-[0_8px_24px_rgba(6,46,42,.28)] ring-1 ring-kondor-100">
+    <Icon nome="aviao" class="voo-icone size-6 min-[1360px]:size-9" />
   </span>
 </div>
 
@@ -23,8 +23,6 @@ import Icon from './Icon.astro';
 </style>
 
 <script>
-  const LARGURA_MIN = 1360;
-
   function iniciar() {
     const voo = document.getElementById('voo');
     if (!voo) return;
@@ -46,15 +44,15 @@ import Icon from './Icon.astro';
 
     const montar = () => {
       const vw = document.documentElement.clientWidth;
-      ativo = vw >= LARGURA_MIN;
-      voo.classList.toggle('hidden', !ativo);
-      if (!ativo) return;
+      ativo = true;
+      voo.classList.remove('hidden');
 
       // Centro das margens laterais, medido pelo container do conteúdo
       const ref = document.querySelector<HTMLElement>('main .container-k');
       const pad = ref ? parseFloat(getComputedStyle(ref).paddingLeft) : 32;
       const esquerda = ref ? ref.getBoundingClientRect().left + pad : 100;
-      const xE = Math.max(36, esquerda / 2);
+      // Telas largas: no meio da margem. Celular e tablet: colado na borda.
+      const xE = esquerda >= 72 ? Math.max(36, esquerda / 2) : 14;
       const xD = vw - xE;
 
       const principal = document.querySelector('main');
@@ -65,7 +63,7 @@ import Icon from './Icon.astro';
       const limites = secoes.slice(1).map(topo).filter((b) => b > 300 && b < fim - 200);
 
       let lado = 1; // 1 = direita
-      let y = 120;
+      let y = vw < 640 ? 96 : 120;
       let d = `M ${xD} ${y}`;
       for (const b of limites) {
         const x0 = lado ? xD : xE, x1 = lado ? xE : xD;
