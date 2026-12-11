@@ -1,0 +1,13 @@
+---
+// Avião que percorre uma rota conforme a pessoa rola a página (computador).
+// O progresso vem de --p, definido em <html> pelo motion.ts.
+import Icon from './Icon.astro';
+---
+<div class="rota pointer-events-none fixed bottom-32 right-5 top-28 z-30 hidden w-10 min-[1360px]:block" aria-hidden="true">
+  <span class="absolute inset-y-0 left-1/2 -translate-x-1/2 border-l-2 border-dashed border-kondor-400/50"></span>
+  <span class="rota-rastro absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 rounded-full bg-kondor-600"></span>
+  <span class="absolute bottom-0 left-1/2 grid size-8 -translate-x-1/2 translate-y-1/2 place-items-center rounded-full bg-white text-kondor-700 shadow-[0_1px_3px_rgba(6,46,42,.2)] ring-1 ring-kondor-100"><Icon nome="pin" class="size-4" /></span>
+  <span class="rota-aviao absolute left-1/2 grid size-10 place-items-center rounded-full bg-white text-kondor-700 shadow-[0_4px_12px_rgba(6,46,42,.22)] ring-1 ring-kondor-100">
+    <Icon nome="aviao" class="rota-icone size-5" />
+  </span>
+</div>

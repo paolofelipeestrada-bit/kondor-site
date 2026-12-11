@@ -109,8 +109,15 @@
 .faixa-texto { -webkit-text-stroke: 2px var(--color-kondor-300); color: transparent; }
 .faixa-texto span:nth-child(even) { color: var(--color-kondor-700); -webkit-text-stroke: 0; }
 
-/* Barra de progresso da rolagem */
-#progresso { transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+/* Avião que percorre a rota conforme a rolagem */
+.rota-rastro { transform-origin: 50% 0; transform: translateX(-50%) scaleY(var(--p, 0)); }
+.rota-aviao { top: calc(var(--p, 0) * 100%); transform: translate(-50%, -50%); }
+.rota-icone { transform: rotate(135deg); transition: transform .4s cubic-bezier(.22,1,.36,1); }
+[data-voltando] .rota-icone { transform: rotate(-45deg); }
+.rota-rastro-x { transform-origin: 0 50%; transform: translateY(-50%) scaleX(var(--p, 0)); }
+.rota-aviao-x { left: calc(var(--p, 0) * 100%); transform: translate(-50%, -50%); }
+.rota-icone-x { transform: rotate(45deg); transition: transform .4s cubic-bezier(.22,1,.36,1); }
+[data-voltando] .rota-icone-x { transform: rotate(-135deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal, .reveal-esq, .reveal-dir, .reveal-zoom { transform: none; transition: opacity .5s ease; }

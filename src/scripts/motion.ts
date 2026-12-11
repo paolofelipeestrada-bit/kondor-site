@@ -77,7 +77,6 @@ function iniciar() {
   const camadas = reduz() ? [] : [...document.querySelectorAll<SVGGElement>('[data-depth]')];
   const topo = document.getElementById('topo');
   const flutuante = document.getElementById('whats-flutuante');
-  const progresso = document.getElementById('progresso');
   const animar = reduz() ? [] : [...document.querySelectorAll<HTMLElement>('[data-expandir], [data-desenhar], [data-parallax], [data-faixa]')];
 
   let ultimo = window.scrollY, pedido = false;
@@ -108,7 +107,9 @@ function iniciar() {
       }
     }
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    progresso?.style.setProperty('--p', String(max > 0 ? y / max : 0));
+    const raiz = document.documentElement;
+    raiz.style.setProperty('--p', (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0).toFixed(4));
+    if (Math.abs(y - ultimo) > 2) raiz.toggleAttribute('data-voltando', y < ultimo);
     ultimo = y;
   };
   quadro();
