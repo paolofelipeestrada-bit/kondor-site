@@ -1,4 +1,5 @@
 ---
+import { srcset } from '../data/imagens';
 import Base from '../layouts/Base.astro';
 import Paisagem from '../components/Paisagem.astro';
 import Icon from '../components/Icon.astro';
@@ -53,7 +54,7 @@ const palavras2 = ['virou', 'Kondor'];
             <span class="grid size-14 place-items-center rounded-2xl bg-kondor-50 text-kondor-700 transition-colors duration-200 group-hover:bg-white/15 group-hover:text-white"><Icon nome={e.icone} class="size-7" /></span>
             <h3 class="mt-6 text-xl font-extrabold text-kondor-950 transition group-hover:text-white">{e.titulo}</h3>
             <p class="mt-2 text-kondor-900/70 transition group-hover:text-kondor-50">{e.texto}</p>
-            <span class="mt-6 inline-flex items-center gap-1 font-display font-extrabold text-kondor-600 transition group-hover:text-white">Ver roteiros <Icon nome="seta" class="size-4 transition group-hover:translate-x-1" /></span>
+            <span class="mt-6 inline-flex items-center gap-1 font-display font-extrabold text-kondor-700 transition group-hover:text-white">Ver roteiros <Icon nome="seta" class="size-4 transition group-hover:translate-x-1" /></span>
           </a>
         ))}
       </div>
@@ -116,14 +117,14 @@ const palavras2 = ['virou', 'Kondor'];
         </div>
         <div class="absolute -bottom-6 -right-4 rounded-2xl bg-white px-5 py-4 shadow-xl sm:-right-8">
           <p class="font-display text-sm font-extrabold text-kondor-700">Guia de turismo</p>
-          <p class="text-xs font-semibold text-kondor-900/60">Cadastur · formada pelo Senac</p>
+          <p class="text-xs font-semibold text-kondor-900/75">Cadastur · formada pelo Senac</p>
         </div>
       </div>
       <div class="lg:col-span-7">
         <p class="eyebrow">A fundadora</p>
         <blockquote class="mt-5">
           <p class="font-display text-3xl font-extrabold leading-snug text-kondor-950 sm:text-4xl">
-            <span class="text-6xl leading-none text-kondor-500">“</span>As pessoas estão procurando o Vale. Cabe a nós, guias, transformar a visita em uma <span class="script text-5xl text-kondor-600 sm:text-6xl">vivência</span>.”
+            <span class="text-6xl leading-none text-kondor-500">“</span>As pessoas estão procurando o Vale. Cabe a nós, guias, transformar a visita em uma <span class="script text-5xl text-kondor-700 sm:text-6xl">vivência</span>.”
           </p>
           <footer class="mt-6 flex items-center gap-4">
             <span class="h-0.5 w-12 bg-kondor-500"></span>
@@ -149,7 +150,7 @@ const palavras2 = ['virou', 'Kondor'];
         {[...lugares, ...lugares].map((l, i) => (
           <article class="group relative flex h-80 w-72 shrink-0 flex-col justify-end overflow-hidden rounded-[1.75rem] p-6 text-white" aria-hidden={i >= lugares.length ? 'true' : undefined}>
             <div class:list={['absolute inset-0 -z-10 transition-transform duration-500 group-hover:scale-105', ['bg-gradient-to-br from-kondor-500 to-kondor-900', 'bg-gradient-to-br from-kondor-700 to-kondor-950', 'bg-gradient-to-br from-kondor-400 to-kondor-800'][i % 3]]}></div>
-            {'foto' in l && <><img src={l.foto} alt="" loading="lazy" class="absolute inset-0 -z-10 size-full object-cover transition-transform duration-500 group-hover:scale-105" /><div class="absolute inset-0 -z-10 bg-gradient-to-t from-kondor-950/90 via-kondor-950/30 to-transparent"></div></>}
+            {'foto' in l && <><img src={l.foto} srcset={srcset(l.foto)} sizes="288px" alt="" loading="lazy" class="absolute inset-0 -z-10 size-full object-cover transition-transform duration-500 group-hover:scale-105" /><div class="absolute inset-0 -z-10 bg-gradient-to-t from-kondor-950/90 via-kondor-950/30 to-transparent"></div></>}
             <svg class="absolute inset-x-0 bottom-0 -z-10 h-40 w-full opacity-40 transition duration-700 group-hover:translate-y-2" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d={['M0 90q75-50 150-10t150-20v100H0z', 'M0 70q90 40 170-10t130 10v90H0z', 'M0 100q60-60 140-20t160-30v110H0z'][i % 3]} fill="#062e2a" /></svg>
             <span class="mb-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur"><Icon nome="pin" class="size-3.5" />{l.local}</span>
             <h3 class="text-2xl font-black">{l.nome}</h3>
@@ -173,7 +174,7 @@ const palavras2 = ['virou', 'Kondor'];
       <div class="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] sm:grid-cols-4 sm:gap-4">
         {galeria.map((g, i) => (
           <figure class:list={['reveal reveal-zoom group relative overflow-hidden rounded-[1.5rem] bg-kondor-100', g.classe, i === 0 && 'col-span-2 row-span-2']} style={`--d:${(i % 4) * 90}ms`}>
-            <img src={g.foto} alt={g.legenda} loading="lazy" decoding="async" class="size-full object-cover transition duration-700 group-hover:scale-105" />
+            <img src={g.foto} srcset={srcset(g.foto)} sizes={i === 0 || g.classe.includes('col-span-2') ? '(min-width: 640px) 50vw, 100vw' : '(min-width: 640px) 25vw, 50vw'} alt={g.legenda} loading="lazy" decoding="async" class="size-full object-cover transition duration-700 group-hover:scale-105" />
             <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-kondor-950/85 to-transparent p-4 pt-10 font-display text-sm font-bold text-white sm:text-base">{g.legenda}</figcaption>
           </figure>
         ))}

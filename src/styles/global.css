@@ -53,7 +53,7 @@
 }
 
 @utility container-k { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
-@utility eyebrow { @apply font-display text-base font-bold text-kondor-600; }
+@utility eyebrow { @apply font-display text-base font-bold text-kondor-700; }
 @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-display text-base font-extrabold transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(.22,1,.36,1)] active:scale-[0.97]; }
 @utility btn-whats { @apply btn bg-whats text-kondor-950 shadow-[0_1px_2px_rgba(6,46,42,.12)] hover:bg-[#1fc15a]; }
 @utility btn-primary { @apply btn bg-kondor-700 text-white hover:bg-kondor-800; }
@@ -106,7 +106,7 @@
 [data-desenhar] { transform-origin: 0 50%; transform: scaleX(var(--sp, 1)); }
 
 /* Faixa de texto gigante */
-.faixa-texto { -webkit-text-stroke: 2px var(--color-kondor-300); color: transparent; }
+.faixa-texto { -webkit-text-stroke: 2px var(--color-kondor-500); color: transparent; }
 .faixa-texto span:nth-child(even) { color: var(--color-kondor-700); -webkit-text-stroke: 0; }
 
 

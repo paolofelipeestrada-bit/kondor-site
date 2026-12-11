@@ -1,10 +1,12 @@
 ---
+import { srcset } from '../data/imagens';
 import Paisagem from './Paisagem.astro';
 import Icon from './Icon.astro';
 import { categoriasNome } from '../data/conteudo';
 import type { CollectionEntry } from 'astro:content';
-interface Props { roteiro: CollectionEntry<'roteiros'> }
-const { roteiro } = Astro.props;
+// prioridade: cards que aparecem logo na primeira tela carregam a foto na hora
+interface Props { roteiro: CollectionEntry<'roteiros'>; prioridade?: 'alta' | 'media' }
+const { roteiro, prioridade } = Astro.props;
 const r = roteiro.data;
 const fmtData = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', timeZone: 'UTC' });
 const preco = r.preco?.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -12,16 +14,16 @@ const selo = { abertas: null, ultimas: 'Últimas vagas', esgotado: 'Esgotado' }[
 ---
 <a href={`/roteiros/${roteiro.id}`} class="group flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-lg shadow-kondor-900/5 ring-1 ring-kondor-100 transition duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-kondor-900/10">
   <div class="relative aspect-[4/3] overflow-hidden bg-kondor-100">
-    {r.imagem ? <img src={r.imagem} alt="" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-500 group-hover:scale-105" /> : <Paisagem class="size-full transition-transform duration-500 group-hover:scale-105" />}
+    {r.imagem ? <img src={r.imagem} srcset={srcset(r.imagem)} sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" alt="" loading={prioridade ? 'eager' : 'lazy'} fetchpriority={prioridade === 'alta' ? 'high' : undefined} decoding="async" class="size-full object-cover transition-transform duration-500 group-hover:scale-105" /> : <Paisagem class="size-full transition-transform duration-500 group-hover:scale-105" />}
     <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-display text-xs font-bold text-kondor-800 backdrop-blur">{categoriasNome[r.categoria]}</span>
     {selo && <span class:list={['absolute right-4 top-4 rounded-full px-3 py-1 font-display text-xs font-bold', r.situacao === 'esgotado' ? 'bg-kondor-950 text-white' : 'bg-sol text-kondor-950']}>{selo}</span>}
   </div>
   <div class="flex flex-1 flex-col p-6">
-    <p class="flex items-center gap-2 text-sm font-bold text-kondor-600"><Icon nome="calendario" class="size-4" />{fmtData.format(r.data)}{r.dataFim && ` a ${fmtData.format(r.dataFim)}`}{r.duracao && <span class="font-semibold text-kondor-900/50">· {r.duracao}</span>}</p>
+    <p class="flex items-center gap-2 text-sm font-bold text-kondor-700"><Icon nome="calendario" class="size-4" />{fmtData.format(r.data)}{r.dataFim && ` a ${fmtData.format(r.dataFim)}`}{r.duracao && <span class="font-semibold text-kondor-900/70">· {r.duracao}</span>}</p>
     <h3 class="mt-2 text-xl font-extrabold text-kondor-950">{r.titulo}</h3>
     <p class="mt-2 line-clamp-2 text-kondor-900/70">{r.resumo}</p>
     <div class="mt-auto flex items-end justify-between pt-6">
-      {preco ? <p class="font-display"><span class="block text-xs font-bold text-kondor-600">{r.precoAPartirDe ? 'A partir de' : 'Por pessoa'}</span><span class="text-2xl font-black text-kondor-800">{preco}</span></p> : <p class="font-display text-sm font-bold leading-tight text-kondor-700">Consulte valores<br /><span class="font-semibold text-kondor-900/60">e formas de pagamento</span></p>}
+      {preco ? <p class="font-display"><span class="block text-xs font-bold text-kondor-700">{r.precoAPartirDe ? 'A partir de' : 'Por pessoa'}</span><span class="text-2xl font-black text-kondor-800">{preco}</span></p> : <p class="font-display text-sm font-bold leading-tight text-kondor-700">Consulte valores<br /><span class="font-semibold text-kondor-900/75">e formas de pagamento</span></p>}
       <span class="grid size-11 place-items-center rounded-full bg-kondor-700 text-white transition-colors group-hover:bg-kondor-500"><Icon nome="seta" class="size-5" /></span>
     </div>
   </div>

@@ -18,8 +18,9 @@ const categorias = Object.entries(categoriasNome);
             <button data-filtro="todos" aria-pressed="true" class="filtro rounded-full bg-white px-5 py-2.5 font-display font-extrabold text-kondor-800 shadow ring-1 ring-kondor-100 aria-pressed:bg-kondor-700 aria-pressed:text-white">Todos</button>
             {categorias.map(([id, nome]) => <button data-filtro={id} aria-pressed="false" class="filtro rounded-full bg-white px-5 py-2.5 font-display font-extrabold text-kondor-800 shadow ring-1 ring-kondor-100 aria-pressed:bg-kondor-700 aria-pressed:text-white">{nome}</button>)}
           </div>
+          <h2 class="sr-only">Lista de roteiros</h2>
           <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {roteiros.map((r) => <div data-categoria={r.data.categoria}><CardRoteiro roteiro={r} /></div>)}
+            {roteiros.map((r, i) => <div data-categoria={r.data.categoria}><CardRoteiro roteiro={r} prioridade={i === 0 ? 'alta' : undefined} /></div>)}
           </div>
         </>
       ) : <SemRoteiros />}

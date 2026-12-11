@@ -13,7 +13,7 @@ const alturas = { sm: 'h-14 sm:h-[4.25rem]', md: 'h-20 sm:h-24', lg: 'h-28' };
 const texto = { sm: 'text-xl', md: 'text-2xl', lg: 'text-5xl' };
 ---
 {img ? (
-  <Image src={img} alt="Kondor Turismo" class:list={[alturas[tamanho], 'w-auto', cls]} loading="eager" />
+  <Image src={img} width={420} alt="Kondor Turismo" class:list={[alturas[tamanho], 'w-auto', cls]} loading="eager" />
 ) : (
   <span class:list={['inline-flex flex-col items-center leading-none font-display select-none', variante === 'branco' ? 'text-white' : 'text-kondor-700', cls]} aria-label="Kondor Turismo">
     <span class:list={[texto[tamanho], 'font-extrabold tracking-[0.28em] pl-[0.28em]']}>KONDOR</span>

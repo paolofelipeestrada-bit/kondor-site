@@ -1,4 +1,5 @@
 ---
+import { srcset } from '../../data/imagens';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Paisagem from '../../components/Paisagem.astro';
@@ -25,7 +26,7 @@ const msg = `Olá! Tenho interesse no roteiro "${r.titulo}" (${fmt.format(r.data
       <div class="mt-6 grid gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
           <div class="aspect-[16/10] overflow-hidden rounded-[2rem] bg-gradient-to-br from-kondor-500 to-kondor-900">
-            {r.imagem ? <img src={r.imagem} alt={r.titulo} class="size-full object-cover" /> : <Paisagem class="size-full" />}
+            {r.imagem ? <img src={r.imagem} srcset={srcset(r.imagem)} sizes="(min-width: 1024px) 60vw, 100vw" alt={r.titulo} class="size-full object-cover" /> : <Paisagem class="size-full" />}
           </div>
           <p class="eyebrow mt-10">{categoriasNome[r.categoria]}</p>
           <h1 class="mt-2 text-4xl font-black text-kondor-950 sm:text-5xl">{r.titulo}</h1>
@@ -34,7 +35,7 @@ const msg = `Olá! Tenho interesse no roteiro "${r.titulo}" (${fmt.format(r.data
         </div>
         <aside class="lg:col-span-5">
           <div class="sticky top-28 rounded-[2rem] bg-white p-7 shadow-[0_8px_24px_rgba(6,46,42,.06)] ring-1 ring-kondor-100 sm:p-9">
-            {preco && <p class="font-display"><span class="block text-sm font-bold text-kondor-600">{r.precoAPartirDe ? 'A partir de' : 'Por pessoa'}</span><span class="text-5xl font-black text-kondor-800">{preco}</span></p>}
+            {preco && <p class="font-display"><span class="block text-sm font-bold text-kondor-700">{r.precoAPartirDe ? 'A partir de' : 'Por pessoa'}</span><span class="text-5xl font-black text-kondor-800">{preco}</span></p>}
             {!preco && <p class="font-display text-2xl font-black text-kondor-800">Consulte valores e formas de pagamento</p>}
             {r.pagamento && <p class="mt-3 rounded-2xl bg-kondor-50 px-4 py-3 text-sm font-semibold text-kondor-800">{r.pagamento}</p>}
             <ul class="mt-7 space-y-4 border-t border-kondor-100 pt-7">
