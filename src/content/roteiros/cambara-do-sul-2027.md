@@ -11,6 +11,13 @@ pagamento: "Valor à vista, por pessoa."
 categoria: excursao
 imagem: /fotos/roteiros/cambara-do-sul.webp
 situacao: abertas
+fotos:
+  - /fotos/roteiros/galeria/cambara-1.webp
+  - /fotos/roteiros/galeria/cambara-2.webp
+  - /fotos/roteiros/galeria/cambara-3.webp
+  - /fotos/roteiros/galeria/cambara-4.webp
+  - /fotos/roteiros/galeria/cambara-5.webp
+  - /fotos/roteiros/galeria/cambara-6.webp
 ---
 
 Cambará do Sul é a capital dos cânions: paredões, cascatas e campos a perder de vista.

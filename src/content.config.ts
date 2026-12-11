@@ -19,6 +19,7 @@ const roteiros = defineCollection({
     categoria: z.enum(['passeio', 'caminhada', 'excursao', 'viagem']),
     inclui: z.array(z.string()).default([]),
     imagem: z.string().optional(),
+    fotos: z.array(z.string()).optional(), // mais fotos, mostradas na galeria da página do roteiro
     situacao: z.enum(['abertas', 'ultimas', 'esgotado']).default('abertas'),
     destaque: z.boolean().default(false),
   }),

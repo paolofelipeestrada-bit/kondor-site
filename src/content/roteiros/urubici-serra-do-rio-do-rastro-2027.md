@@ -9,6 +9,13 @@ categoria: excursao
 inclui: ["Eco Parque Cascata Véu da Noiva", "Eco Parque Cachoeira do Papuã"]
 imagem: /fotos/roteiros/urubici.webp
 situacao: abertas
+fotos:
+  - /fotos/roteiros/galeria/urubici-1.webp
+  - /fotos/roteiros/galeria/urubici-2.webp
+  - /fotos/roteiros/galeria/urubici-3.webp
+  - /fotos/roteiros/galeria/urubici-4.webp
+  - /fotos/roteiros/galeria/urubici-5.webp
+  - /fotos/roteiros/galeria/urubici-6.webp
 ---
 
 Urubici e seus cenários cinematográficos:

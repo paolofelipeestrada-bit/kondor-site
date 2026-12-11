@@ -9,6 +9,13 @@ categoria: excursao
 inclui: ["Hospedagem", "Todas as refeições"]
 imagem: /fotos/roteiros/termas-romanas.webp
 situacao: abertas
+fotos:
+  - /fotos/roteiros/galeria/termasromanas-1.webp
+  - /fotos/roteiros/galeria/termasromanas-2.webp
+  - /fotos/roteiros/galeria/termasromanas-3.webp
+  - /fotos/roteiros/galeria/termasromanas-4.webp
+  - /fotos/roteiros/galeria/termasromanas-5.webp
+  - /fotos/roteiros/galeria/termasromanas-6.webp
 ---
 
 Dois dias para relaxar nas piscinas termais, com hospedagem e todas as refeições incluídas.

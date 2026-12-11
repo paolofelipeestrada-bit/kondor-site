@@ -8,6 +8,13 @@ saida: "Santa Clara do Sul, com passagem por Lajeado"
 categoria: excursao
 imagem: /fotos/roteiros/osterfest.webp
 situacao: abertas
+fotos:
+  - /fotos/roteiros/galeria/osterfest-1.webp
+  - /fotos/roteiros/galeria/osterfest-2.webp
+  - /fotos/roteiros/galeria/osterfest-3.webp
+  - /fotos/roteiros/galeria/osterfest-4.webp
+  - /fotos/roteiros/galeria/osterfest-5.webp
+  - /fotos/roteiros/galeria/osterfest-6.webp
 ---
 
 Três dias pelo Vale Europeu catarinense, no clima da Páscoa.

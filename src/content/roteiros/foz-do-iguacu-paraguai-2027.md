@@ -8,6 +8,13 @@ saida: "Santa Clara do Sul, com passagem por Lajeado"
 categoria: excursao
 imagem: /fotos/roteiros/foz-do-iguacu.webp
 situacao: abertas
+fotos:
+  - /fotos/roteiros/galeria/foz-1.webp
+  - /fotos/roteiros/galeria/foz-2.webp
+  - /fotos/roteiros/galeria/foz-3.webp
+  - /fotos/roteiros/galeria/foz-4.webp
+  - /fotos/roteiros/galeria/foz-5.webp
+  - /fotos/roteiros/galeria/foz-6.webp
 ---
 
 Uma das maravilhas naturais do mundo, com tempo para compras no Paraguai.

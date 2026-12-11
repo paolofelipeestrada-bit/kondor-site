@@ -1,8 +1,7 @@
 ---
-import { srcset } from '../../data/imagens';
+import GaleriaRoteiro from '../../components/GaleriaRoteiro.astro';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Paisagem from '../../components/Paisagem.astro';
 import Icon from '../../components/Icon.astro';
 import { whatsappLink } from '../../data/site';
 import { categoriasNome } from '../../data/conteudo';
@@ -25,9 +24,7 @@ const msg = `Olá! Tenho interesse no roteiro "${r.titulo}" (${fmt.format(r.data
       <a href="/roteiros" class="inline-flex items-center gap-2 font-display font-bold text-kondor-700 hover:text-kondor-500"><Icon nome="seta" class="size-4 rotate-180" /> Todos os roteiros</a>
       <div class="mt-6 grid gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <div class="aspect-[16/10] overflow-hidden rounded-[2rem] bg-gradient-to-br from-kondor-500 to-kondor-900">
-            {r.imagem ? <img src={r.imagem} srcset={srcset(r.imagem)} sizes="(min-width: 1024px) 60vw, 100vw" alt={r.titulo} class="size-full object-cover" /> : <Paisagem class="size-full" />}
-          </div>
+          <GaleriaRoteiro fotos={[...new Set([r.imagem, ...(r.fotos ?? [])].filter((f): f is string => !!f))]} titulo={r.titulo} />
           <p class="eyebrow mt-10">{categoriasNome[r.categoria]}</p>
           <h1 class="mt-2 text-4xl font-black text-kondor-950 sm:text-5xl">{r.titulo}</h1>
           <p class="mt-4 text-xl text-kondor-900/75">{r.resumo}</p>

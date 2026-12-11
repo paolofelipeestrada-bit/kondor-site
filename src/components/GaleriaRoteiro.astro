@@ -1,0 +1,64 @@
+---
+// Galeria de fotos do roteiro: passa sozinha, com setas, bolinhas e arraste no celular.
+import Icon from './Icon.astro';
+import Paisagem from './Paisagem.astro';
+import { srcset } from '../data/imagens';
+interface Props { fotos: string[]; titulo: string }
+const { fotos, titulo } = Astro.props;
+const varias = fotos.length > 1;
+---
+<div class="galeria-roteiro group/g relative aspect-[16/10] overflow-hidden rounded-[2rem] bg-kondor-100" data-galeria aria-roledescription="carrossel" aria-label={`Fotos de ${titulo}`}>
+  {fotos.length ? (
+    <div class="g-trilho flex size-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {fotos.map((f, i) => (
+        <img src={f} srcset={srcset(f)} sizes="(min-width: 1024px) 60vw, 100vw" alt={varias ? `${titulo}, foto ${i + 1} de ${fotos.length}` : titulo}
+          loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async"
+          class="size-full shrink-0 snap-center object-cover" />
+      ))}
+    </div>
+  ) : <Paisagem class="size-full" />}
+
+  {varias && (
+    <>
+      <button type="button" data-ant aria-label="Foto anterior" class="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-kondor-800 shadow-[0_2px_8px_rgba(6,46,42,.2)] transition-[opacity,background-color] hover:bg-white sm:opacity-0 sm:group-hover/g:opacity-100 sm:focus-visible:opacity-100"><Icon nome="seta" class="size-5 rotate-180" /></button>
+      <button type="button" data-prox aria-label="Próxima foto" class="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-kondor-800 shadow-[0_2px_8px_rgba(6,46,42,.2)] transition-[opacity,background-color] hover:bg-white sm:opacity-0 sm:group-hover/g:opacity-100 sm:focus-visible:opacity-100"><Icon nome="seta" class="size-5" /></button>
+      <div class="absolute inset-x-0 bottom-0 flex justify-center gap-1.5 bg-gradient-to-t from-black/35 to-transparent pb-4 pt-10">
+        {fotos.map((_, i) => <button type="button" data-ponto={i} aria-label={`Ver foto ${i + 1}`} class="g-ponto h-2 w-2 rounded-full bg-white/60 transition-[width,background-color] duration-300 aria-[current=true]:w-6 aria-[current=true]:bg-white"></button>)}
+      </div>
+    </>
+  )}
+</div>
+
+<script>
+  function iniciar() {
+    document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((g) => {
+      const trilho = g.querySelector<HTMLElement>('.g-trilho');
+      const pontos = [...g.querySelectorAll<HTMLButtonElement>('.g-ponto')];
+      if (!trilho || pontos.length < 2) return;
+      const total = pontos.length;
+      let atual = 0;
+      let timer: number | undefined;
+      const ir = (i: number) => trilho.scrollTo({ left: ((i + total) % total) * trilho.clientWidth, behavior: 'smooth' });
+      const marcar = () => {
+        atual = Math.round(trilho.scrollLeft / trilho.clientWidth);
+        pontos.forEach((p, i) => p.setAttribute('aria-current', String(i === atual)));
+      };
+      const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const parar = () => { clearInterval(timer); timer = undefined; };
+      const tocar = () => { if (reduz) return; parar(); timer = window.setInterval(() => ir(atual + 1), 4500); };
+      let pedido = false;
+      trilho.addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(() => { pedido = false; marcar(); }); } }, { passive: true });
+      g.querySelector('[data-ant]')?.addEventListener('click', () => { ir(atual - 1); tocar(); });
+      g.querySelector('[data-prox]')?.addEventListener('click', () => { ir(atual + 1); tocar(); });
+      pontos.forEach((p, i) => p.addEventListener('click', () => { ir(i); tocar(); }));
+      g.addEventListener('pointerenter', parar);
+      g.addEventListener('pointerleave', tocar);
+      trilho.addEventListener('touchstart', parar, { passive: true });
+      trilho.addEventListener('touchend', tocar, { passive: true });
+      // Só passa sozinha quando está na tela
+      new IntersectionObserver(([e]) => (e.isIntersecting ? tocar() : parar())).observe(g);
+      marcar();
+    });
+  }
+  document.addEventListener('astro:page-load', iniciar);
+</script>

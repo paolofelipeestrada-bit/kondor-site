@@ -10,6 +10,13 @@ pagamento: "Valor por adulto, à vista."
 categoria: passeio
 imagem: /fotos/roteiros/terras-encantadas.webp
 situacao: abertas
+fotos:
+  - /fotos/roteiros/galeria/terrasencantadas-1.webp
+  - /fotos/roteiros/galeria/terrasencantadas-2.webp
+  - /fotos/roteiros/galeria/terrasencantadas-3.webp
+  - /fotos/roteiros/galeria/terrasencantadas-4.webp
+  - /fotos/roteiros/galeria/terrasencantadas-5.webp
+  - /fotos/roteiros/galeria/terrasencantadas-6.webp
 ---
 
 Um dia pelo interior gaúcho, conhecendo a história e as paisagens de Selbach, Tapera e Victor Graeff.
