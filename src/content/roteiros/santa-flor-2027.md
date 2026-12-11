@@ -7,6 +7,13 @@ duracao: "4 dias"
 categoria: passeio
 imagem: /fotos/roteiros/santa-clara.webp
 situacao: abertas
+fotos:
+  - /fotos/roteiros/galeria/santaclara-1.webp
+  - /fotos/roteiros/galeria/santaclara-2.webp
+  - /fotos/roteiros/galeria/santaclara-3.webp
+  - /fotos/roteiros/galeria/santaclara-4.webp
+  - /fotos/roteiros/galeria/santaclara-5.webp
+  - /fotos/roteiros/galeria/santaclara-6.webp
 ---
 
 A Santa Flor acontece em Santa Clara do Sul, onde fica a sede da Kondor. Fale com a gente para montar a sua visita.

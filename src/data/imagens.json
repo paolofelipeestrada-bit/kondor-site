@@ -117,6 +117,30 @@
  "/fotos/roteiros/galeria/aparecida-6.webp": {
   "w": 788
  },
+ "/fotos/roteiros/galeria/argentina-1.webp": {
+  "w": 1080,
+  "p": "/fotos/roteiros/galeria/argentina-1-800.webp"
+ },
+ "/fotos/roteiros/galeria/argentina-2.webp": {
+  "w": 1080,
+  "p": "/fotos/roteiros/galeria/argentina-2-800.webp"
+ },
+ "/fotos/roteiros/galeria/argentina-3.webp": {
+  "w": 1080,
+  "p": "/fotos/roteiros/galeria/argentina-3-800.webp"
+ },
+ "/fotos/roteiros/galeria/argentina-4.webp": {
+  "w": 1080,
+  "p": "/fotos/roteiros/galeria/argentina-4-800.webp"
+ },
+ "/fotos/roteiros/galeria/argentina-5.webp": {
+  "w": 1080,
+  "p": "/fotos/roteiros/galeria/argentina-5-800.webp"
+ },
+ "/fotos/roteiros/galeria/argentina-6.webp": {
+  "w": 1080,
+  "p": "/fotos/roteiros/galeria/argentina-6-800.webp"
+ },
  "/fotos/roteiros/galeria/cambara-1.webp": {
   "w": 1400,
   "p": "/fotos/roteiros/galeria/cambara-1-800.webp"
@@ -324,6 +348,28 @@
  },
  "/fotos/roteiros/galeria/rio-6.webp": {
   "w": 788
+ },
+ "/fotos/roteiros/galeria/santaclara-1.webp": {
+  "w": 1400,
+  "p": "/fotos/roteiros/galeria/santaclara-1-800.webp"
+ },
+ "/fotos/roteiros/galeria/santaclara-2.webp": {
+  "w": 1312,
+  "p": "/fotos/roteiros/galeria/santaclara-2-800.webp"
+ },
+ "/fotos/roteiros/galeria/santaclara-3.webp": {
+  "w": 1400,
+  "p": "/fotos/roteiros/galeria/santaclara-3-800.webp"
+ },
+ "/fotos/roteiros/galeria/santaclara-4.webp": {
+  "w": 787
+ },
+ "/fotos/roteiros/galeria/santaclara-5.webp": {
+  "w": 1400,
+  "p": "/fotos/roteiros/galeria/santaclara-5-800.webp"
+ },
+ "/fotos/roteiros/galeria/santaclara-6.webp": {
+  "w": 721
  },
  "/fotos/roteiros/galeria/termasromanas-1.webp": {
   "w": 1400,
