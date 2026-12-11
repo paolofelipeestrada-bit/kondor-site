@@ -105,9 +105,6 @@
 /* Linha que se desenha */
 [data-desenhar] { transform-origin: 0 50%; transform: scaleX(var(--sp, 1)); }
 
-/* Faixa de texto gigante */
-.faixa-texto { -webkit-text-stroke: 2px var(--color-kondor-500); color: transparent; }
-.faixa-texto span:nth-child(even) { color: var(--color-kondor-700); -webkit-text-stroke: 0; }
 
 
 @media (prefers-reduced-motion: reduce) {

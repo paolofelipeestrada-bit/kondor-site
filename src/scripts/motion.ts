@@ -77,7 +77,7 @@ function iniciar() {
   const camadas = reduz() ? [] : [...document.querySelectorAll<SVGGElement>('[data-depth]')];
   const topo = document.getElementById('topo');
   const flutuante = document.getElementById('whats-flutuante');
-  const animar = reduz() ? [] : [...document.querySelectorAll<HTMLElement>('[data-expandir], [data-desenhar], [data-parallax], [data-faixa]')];
+  const animar = reduz() ? [] : [...document.querySelectorAll<HTMLElement>('[data-expandir], [data-desenhar], [data-parallax]')];
 
   let ultimo = window.scrollY, pedido = false;
   const quadro = () => {
@@ -101,9 +101,6 @@ function iniciar() {
       if (el.dataset.parallax) {
         const centro = r.top + r.height / 2 - vh / 2;
         el.style.transform = `translateY(${(-centro * Number(el.dataset.parallax)).toFixed(1)}px)`;
-      }
-      if (el.dataset.faixa) {
-        el.style.transform = `translateX(${((r.top - vh) * Number(el.dataset.faixa)).toFixed(1)}px)`;
       }
     }
     ultimo = y;

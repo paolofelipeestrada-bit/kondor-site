@@ -2,7 +2,7 @@ export const experiencias = [
   { icone: 'onibus', titulo: 'Passeios e bate-voltas', texto: 'Um dia inteiro de passeio, perto de casa: Vale do Taquari, Serra Gaúcha, Natal Luz, parques, vinícolas e cidades históricas.', categoria: 'passeio' },
   { icone: 'bota', titulo: 'Caminhadas e natureza', texto: 'Trilhas guiadas pelo interior, entre figueiras centenárias, cascatas e mirantes, com café colonial no final.', categoria: 'caminhada' },
   { icone: 'grupo', titulo: 'Excursões em grupo', texto: 'Praia, serra e destinos especiais de ônibus, com a turma toda junta e muita história para contar na volta.', categoria: 'excursao' },
-  { icone: 'aviao', titulo: 'Nacionais e internacionais', texto: 'Viagens sob medida para o Brasil e o mundo, com o cuidado de quem planeja cada detalhe junto com você.', categoria: 'viagem' },
+  { icone: 'aviao', titulo: 'Nacionais e internacionais', texto: 'Viagens sob medida para o Brasil e o mundo, planejadas junto com você.', categoria: 'viagem' },
 ] as const;
 
 export const diferenciais = [
@@ -22,19 +22,18 @@ export const inclusos = [
 
 // Lugares que a Kondor já levou grupos (fonte: imprensa regional 2024–2025)
 export const lugares = [
-  { nome: 'Cristo Protetor', local: 'Encantado · RS', detalhe: 'A maior estátua de Jesus do Brasil, com 43,5 m', foto: '/fotos/galeria/cristo-protetor.webp' },
-  { nome: 'Caminhos de Pedra', local: 'Bento Gonçalves · RS', detalhe: 'Casarões de pedra dos imigrantes italianos', foto: '/fotos/lugares/caminhos-de-pedra.webp' },
-  { nome: 'Parque Witeck', local: 'Novo Cabrais · RS', detalhe: '70 hectares com plantas dos cinco continentes', foto: '/fotos/roteiros/parque-witeck.webp' },
-  { nome: 'Aqueduto de Candelária', local: 'Candelária · RS', detalhe: '79 arcos de pedra do século XIX', foto: '/fotos/lugares/aqueduto-candelaria.webp' },
-  { nome: 'Recanto Três Arroios', local: 'Santa Clara do Sul · RS', detalhe: 'Cascata, fazendinha e passeio de carroça', foto: '/fotos/lugares/recanto-tres-arroios.webp' },
-  { nome: 'Igreja Matriz São Pedro', local: 'Encantado · RS', detalhe: 'Onde fica o Memorial do Santo Sudário', foto: '/fotos/lugares/igreja-matriz-encantado.webp' },
-  { nome: 'Canasvieiras', local: 'Florianópolis · SC', detalhe: 'Mar calmo e areia clara no norte da ilha', foto: '/fotos/roteiros/canasvieiras.webp' },
-  { nome: 'Divine Chocolates', local: 'Encantado · RS', detalhe: 'Um final de passeio doce', foto: '/fotos/lugares/divine-chocolates.webp' },
+  { nome: 'Caminhos de Pedra', local: 'Bento Gonçalves · RS', foto: '/fotos/lugares/caminhos-de-pedra.webp' },
+  { nome: 'Parque Witeck', local: 'Novo Cabrais · RS', foto: '/fotos/roteiros/parque-witeck.webp' },
+  { nome: 'Aqueduto de Candelária', local: 'Candelária · RS', foto: '/fotos/lugares/aqueduto-candelaria.webp' },
+  { nome: 'Recanto Três Arroios', local: 'Santa Clara do Sul · RS', foto: '/fotos/lugares/recanto-tres-arroios.webp' },
+  { nome: 'Igreja Matriz São Pedro', local: 'Encantado · RS', foto: '/fotos/lugares/igreja-matriz-encantado.webp' },
+  { nome: 'Canasvieiras', local: 'Florianópolis · SC', foto: '/fotos/roteiros/canasvieiras.webp' },
+  { nome: 'Divine Chocolates', local: 'Encantado · RS', foto: '/fotos/lugares/divine-chocolates.webp' },
 ];
 
 export const passos = [
   { n: '01', titulo: 'Escolha', texto: 'Veja os próximos roteiros ou conte o que você sonha.' },
-  { n: '02', titulo: 'Chame no WhatsApp', texto: 'Tire dúvidas direto com a gente, sem robô.' },
+  { n: '02', titulo: 'Chame no WhatsApp', texto: 'Tire suas dúvidas e escolha a data.' },
   { n: '03', titulo: 'Garanta sua vaga', texto: 'Confirme a reserva e receba todas as informações da viagem.' },
   { n: '04', titulo: 'Viaje tranquilo', texto: 'Agora é só arrumar a mala e aproveitar.' },
 ];
