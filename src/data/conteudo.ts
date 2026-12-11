@@ -23,13 +23,13 @@ export const inclusos = [
 // Lugares que a Kondor já levou grupos (fonte: imprensa regional 2024–2025)
 export const lugares = [
   { nome: 'Cristo Protetor', local: 'Encantado · RS', detalhe: 'A maior estátua de Jesus do Brasil, com 43,5 m', foto: '/fotos/galeria/cristo-protetor.webp' },
-  { nome: 'Figueira Centenária', local: 'Santa Clara do Sul · RS', detalhe: 'Quase 500 anos, 18 m de altura e trilha até três cascatas' },
+  { nome: 'Caminhos de Pedra', local: 'Bento Gonçalves · RS', detalhe: 'Casarões de pedra dos imigrantes italianos', foto: '/fotos/lugares/caminhos-de-pedra.webp' },
   { nome: 'Parque Witeck', local: 'Novo Cabrais · RS', detalhe: '70 hectares com plantas dos cinco continentes', foto: '/fotos/roteiros/parque-witeck.webp' },
-  { nome: 'Aqueduto de Candelária', local: 'Candelária · RS', detalhe: '79 arcos de pedra do século XIX' },
-  { nome: 'Recanto Três Arroios', local: 'Santa Clara do Sul · RS', detalhe: 'Cascata, fazendinha e passeio de carroça' },
-  { nome: 'Lagoa da Garibaldi', local: 'Encantado · RS', detalhe: 'Cartão-postal do Vale do Taquari' },
+  { nome: 'Aqueduto de Candelária', local: 'Candelária · RS', detalhe: '79 arcos de pedra do século XIX', foto: '/fotos/lugares/aqueduto-candelaria.webp' },
+  { nome: 'Recanto Três Arroios', local: 'Santa Clara do Sul · RS', detalhe: 'Cascata, fazendinha e passeio de carroça', foto: '/fotos/lugares/recanto-tres-arroios.webp' },
+  { nome: 'Igreja Matriz São Pedro', local: 'Encantado · RS', detalhe: 'Onde fica o Memorial do Santo Sudário', foto: '/fotos/lugares/igreja-matriz-encantado.webp' },
   { nome: 'Canasvieiras', local: 'Florianópolis · SC', detalhe: 'Mar calmo e areia clara no norte da ilha', foto: '/fotos/roteiros/canasvieiras.webp' },
-  { nome: 'Divine Chocolates', local: 'Encantado · RS', detalhe: 'Um final de passeio doce' },
+  { nome: 'Divine Chocolates', local: 'Encantado · RS', detalhe: 'Um final de passeio doce', foto: '/fotos/lugares/divine-chocolates.webp' },
 ];
 
 export const passos = [

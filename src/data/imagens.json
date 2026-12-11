@@ -34,6 +34,23 @@
  "/fotos/galeria/urubici.webp": {
   "w": 900
  },
+ "/fotos/lugares/aqueduto-candelaria.webp": {
+  "w": 900
+ },
+ "/fotos/lugares/caminhos-de-pedra.webp": {
+  "w": 900
+ },
+ "/fotos/lugares/divine-chocolates.webp": {
+  "w": 1200,
+  "p": "/fotos/lugares/divine-chocolates-800.webp"
+ },
+ "/fotos/lugares/igreja-matriz-encantado.webp": {
+  "w": 686
+ },
+ "/fotos/lugares/recanto-tres-arroios.webp": {
+  "w": 1200,
+  "p": "/fotos/lugares/recanto-tres-arroios-800.webp"
+ },
  "/fotos/roteiros/aparecida.webp": {
   "w": 1600,
   "p": "/fotos/roteiros/aparecida-800.webp"
