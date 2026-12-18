@@ -15,6 +15,8 @@ export const site = {
     { numero: '(51) 98916-7180', nome: 'Marciane' },
     { numero: '(51) 99343-1581', nome: 'Loja de Encantado' },
   ],
+  // Vitrine da Kondor na operadora parceira (Cativa): pacotes com aéreo, resorts e cruzeiros, atualizados por eles
+  vitrine: 'https://viajandocomdesconto.com/kondor-turismo/',
   email: 'kondorturismo@gmail.com',
   instagram: 'https://www.instagram.com/kondorturismo/',
   instagramUser: '@kondorturismo',

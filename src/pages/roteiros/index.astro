@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import CabecalhoPagina from '../../components/CabecalhoPagina.astro';
 import CardRoteiro from '../../components/CardRoteiro.astro';
 import SemRoteiros from '../../components/SemRoteiros.astro';
+import BannerVitrine from '../../components/BannerVitrine.astro';
 import { proximosRoteiros } from '../../data/roteiros';
 import { categoriasNome } from '../../data/conteudo';
 const roteiros = await proximosRoteiros();
@@ -24,6 +25,7 @@ const categorias = Object.entries(categoriasNome);
           </div>
         </>
       ) : <SemRoteiros />}
+      <BannerVitrine class="mt-16" />
     </div>
   </section>
   <script>

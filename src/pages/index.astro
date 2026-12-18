@@ -5,6 +5,7 @@ import Paisagem from '../components/Paisagem.astro';
 import Icon from '../components/Icon.astro';
 import CardRoteiro from '../components/CardRoteiro.astro';
 import SemRoteiros from '../components/SemRoteiros.astro';
+import BannerVitrine from '../components/BannerVitrine.astro';
 import { site, whatsappLink } from '../data/site';
 import { experiencias, diferenciais, inclusos, lugares, passos, galeria } from '../data/conteudo';
 import { proximosRoteiros } from '../data/roteiros';
@@ -79,6 +80,7 @@ const palavras2 = ['virou', 'Kondor'];
         ) : null}
         <div data-vazio hidden={roteiros.length > 0}><SemRoteiros escuro /></div>
       </div>
+      <BannerVitrine escuro class="reveal mt-10" />
     </div>
   </section>
 

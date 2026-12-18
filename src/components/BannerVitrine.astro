@@ -1,0 +1,17 @@
+---
+// Chamada para a vitrine da Kondor na operadora parceira (pacotes com aéreo).
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+// escuro: quando fica sobre um fundo verde-escuro (página inicial)
+interface Props { class?: string; escuro?: boolean }
+const { class: classe, escuro = false } = Astro.props;
+---
+<aside class:list={['relative overflow-hidden rounded-[2rem] p-8', escuro ? 'bg-white/[.07] ring-1 ring-white/15' : 'bg-kondor-900', 'text-white sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10', classe]}>
+  <Icon nome="aviao" class="pointer-events-none absolute -right-6 -top-6 size-40 rotate-12 text-white/5" />
+  <div class="relative max-w-2xl">
+    <p class="font-display text-base font-bold text-kondor-300">Quer ir mais longe?</p>
+    <h2 class="mt-2 text-3xl font-black sm:text-4xl">Pacotes com aéreo, no Brasil e no mundo</h2>
+    <p class="mt-3 text-lg text-white/80">Roteiros com guia pela Europa, Egito, Peru e Nordeste, resorts, cruzeiros e promoções de passagem, com preços atualizados todo dia pela nossa operadora parceira. Quem atende você é a Kondor.</p>
+  </div>
+  <a href={site.vitrine} target="_blank" rel="noopener" class="btn relative mt-7 shrink-0 bg-white text-kondor-900 hover:bg-kondor-100 lg:mt-0"><Icon nome="aviao" class="size-5" /> Ver pacotes com aéreo</a>
+</aside>
