@@ -125,3 +125,6 @@
   .prose-k li::marker { color: var(--color-kondor-500); }
   .prose-k strong { color: var(--color-kondor-900); font-weight: 800; }
 }
+
+/* Viagem que já saiu (escondida pelo scripts/validade.ts) */
+.ja-foi { display: none !important; }

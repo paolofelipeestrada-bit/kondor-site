@@ -10,7 +10,7 @@ import { experiencias, diferenciais, inclusos, lugares, passos, galeria } from '
 import { proximosRoteiros } from '../data/roteiros';
 
 // Um card por roteiro (ex.: Natal Luz com duas datas aparece uma vez só)
-const roteiros = (await proximosRoteiros()).filter((r, i, a) => a.findIndex((x) => x.data.titulo === r.data.titulo) === i).slice(0, 3);
+const roteiros = (await proximosRoteiros()).filter((r, i, a) => a.findIndex((x) => x.data.titulo === r.data.titulo) === i).slice(0, 12); // 12 para ter reserva: o navegador mostra só as 3 próximas que ainda não saíram
 const palavras1 = ['O', 'amor', 'por', 'viajar'];
 const palavras2 = ['virou', 'Kondor'];
 ---
@@ -73,8 +73,9 @@ const palavras2 = ['virou', 'Kondor'];
       </div>
       <div class="reveal mt-12">
         {roteiros.length ? (
-          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{roteiros.map((r) => <CardRoteiro roteiro={r} />)}</div>
-        ) : <SemRoteiros escuro />}
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-limite="3">{roteiros.map((r, i) => <div data-ida={r.data.data.toISOString().slice(0, 10)} hidden={i >= 3}><CardRoteiro roteiro={r} /></div>)}</div>
+        ) : null}
+        <div data-vazio hidden={roteiros.length > 0}><SemRoteiros escuro /></div>
       </div>
     </div>
   </section>

@@ -19,7 +19,7 @@ const esgotado = r.situacao === 'esgotado';
 const msg = `Olá! Tenho interesse no roteiro "${r.titulo}" (${fmt.format(r.data)}). Pode me passar valores e disponibilidade?`;
 ---
 <Base titulo={r.titulo} descricao={r.resumo} headerClaro>
-  <article class="pb-28 pt-28">
+  <article class="pb-28 pt-28" data-ida={r.data.toISOString().slice(0, 10)}>
     <div class="container-k">
       <a href="/roteiros" class="inline-flex items-center gap-2 font-display font-bold text-kondor-700 hover:text-kondor-500"><Icon nome="seta" class="size-4 rotate-180" /> Todos os roteiros</a>
       <div class="mt-6 grid gap-12 lg:grid-cols-12">
@@ -32,10 +32,12 @@ const msg = `Olá! Tenho interesse no roteiro "${r.titulo}" (${fmt.format(r.data
         </div>
         <aside class="lg:col-span-5">
           <div class="sticky top-28 rounded-[2rem] bg-white p-7 shadow-[0_8px_24px_rgba(6,46,42,.06)] ring-1 ring-kondor-100 sm:p-9">
+            <div data-so-futuro class="mb-7 border-b border-kondor-100 pb-7">
             {preco && <p class="font-display"><span class="block text-sm font-bold text-kondor-700">{r.precoAPartirDe ? 'A partir de' : 'Por pessoa'}</span><span class="text-5xl font-black text-kondor-800">{preco}</span></p>}
             {!preco && <p class="font-display text-2xl font-black text-kondor-800">Consulte valores e formas de pagamento</p>}
             {r.pagamento && <p class="mt-3 rounded-2xl bg-kondor-50 px-4 py-3 text-sm font-semibold text-kondor-800">{r.pagamento}</p>}
-            <ul class="mt-7 space-y-4 border-t border-kondor-100 pt-7">
+            </div>
+            <ul class="space-y-4">
               <li class="flex gap-3"><Icon nome="calendario" class="size-6 shrink-0 text-kondor-500" /><span class="first-letter:uppercase">{fmt.format(r.data)}{r.dataFim && ` a ${fmt.format(r.dataFim)}`}</span></li>
               {r.duracao && <li class="flex gap-3"><Icon nome="cama" class="size-6 shrink-0 text-kondor-500" />{r.duracao}</li>}
               {r.horario && <li class="flex gap-3"><Icon nome="relogio" class="size-6 shrink-0 text-kondor-500" />Saída às {r.horario}</li>}
@@ -47,12 +49,20 @@ const msg = `Olá! Tenho interesse no roteiro "${r.titulo}" (${fmt.format(r.data
                 <ul class="mt-4 space-y-2.5">{r.inclui.map((i) => <li class="flex gap-3"><Icon nome="check" class="size-5 shrink-0 text-kondor-500" />{i}</li>)}</ul>
               </div>
             )}
+            <div data-so-futuro>
             {esgotado ? (
               <a href={whatsappLink(`Olá! Vi que o roteiro "${r.titulo}" esgotou. Quero entrar na lista de espera.`)} target="_blank" rel="noopener" class="btn-outline mt-8 w-full">Entrar na lista de espera</a>
             ) : (
               <a href={whatsappLink(msg)} target="_blank" rel="noopener" class="btn-whats mt-8 w-full text-lg"><Icon nome="whatsapp" class="size-6" /> {preco ? 'Quero minha vaga' : 'Consultar valores'}</a>
             )}
             {r.situacao === 'ultimas' && <p class="mt-3 text-center text-sm font-bold text-kondor-700">Últimas vagas!</p>}
+            </div>
+            <div data-so-passado hidden class="mt-8 rounded-2xl bg-kondor-50 p-5 text-center">
+              <p class="font-display font-extrabold text-kondor-900">Essa viagem já aconteceu</p>
+              <p class="mt-1 text-kondor-900/75">Fale com a gente para saber quando tem a próxima.</p>
+              <a href={whatsappLink(`Olá! Vi o roteiro "${r.titulo}" no site. Quando tem a próxima saída?`)} target="_blank" rel="noopener" class="btn-whats mt-5 w-full"><Icon nome="whatsapp" class="size-6" /> Perguntar da próxima</a>
+              <a href="/roteiros" class="mt-3 inline-block font-display font-bold text-kondor-700 hover:text-kondor-500">Ver próximas saídas</a>
+            </div>
           </div>
         </aside>
       </div>

@@ -20,7 +20,7 @@ const categorias = Object.entries(categoriasNome);
           </div>
           <h2 class="sr-only">Lista de roteiros</h2>
           <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {roteiros.map((r, i) => <div data-categoria={r.data.categoria}><CardRoteiro roteiro={r} prioridade={i === 0 ? 'alta' : undefined} /></div>)}
+            {roteiros.map((r, i) => <div data-categoria={r.data.categoria} data-ida={r.data.data.toISOString().slice(0, 10)}><CardRoteiro roteiro={r} prioridade={i === 0 ? 'alta' : undefined} /></div>)}
           </div>
         </>
       ) : <SemRoteiros />}
