@@ -1,4 +1,12 @@
 {
+ "/fotos/catia/catia-kondor.webp": {
+  "w": 1000,
+  "p": "/fotos/catia/catia-kondor-800.webp"
+ },
+ "/fotos/catia/catia-loja.webp": {
+  "w": 1000,
+  "p": "/fotos/catia/catia-loja-800.webp"
+ },
  "/fotos/galeria/cambara.webp": {
   "w": 1600,
   "p": "/fotos/galeria/cambara-800.webp"

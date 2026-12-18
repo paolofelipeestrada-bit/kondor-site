@@ -111,10 +111,8 @@ const palavras2 = ['virou', 'Kondor'];
     <div class="container-k grid items-center gap-14 lg:grid-cols-12">
       <div class="reveal reveal-esq relative mx-auto w-full max-w-sm lg:col-span-5">
         <div class="absolute -inset-4 rotate-6 rounded-[2.5rem] bg-kondor-500/25 transition duration-700 hover:rotate-3"></div>
-        <!-- TODO: trocar pela foto da Cátia (src/assets/fotos/catia.jpg) -->
-        <div data-parallax="0.06" class="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-kondor-600 to-kondor-900 shadow-2xl">
-          <Paisagem class="absolute inset-0 size-full opacity-70" />
-          <span class="relative font-display text-8xl font-black text-white/90">CK</span>
+        <div data-parallax="0.06" class="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-kondor-100 shadow-2xl">
+          <img src="/fotos/catia/catia-kondor.webp" srcset={srcset('/fotos/catia/catia-kondor.webp')} sizes="(min-width: 1024px) 384px, 90vw" alt="Cátia Kolling na loja da Kondor Turismo" width="1000" height="1250" loading="lazy" decoding="async" class="size-full object-cover" />
         </div>
         <div class="absolute -bottom-6 -right-4 rounded-2xl bg-white px-5 py-4 shadow-xl sm:-right-8">
           <p class="font-display text-sm font-extrabold text-kondor-700">Guia de turismo</p>
