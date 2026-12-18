@@ -3,6 +3,6 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://kondorturismo.com.br',
+  site: 'https://www.kondorturismo.com.br',
   vite: { plugins: [tailwindcss()] },
 });

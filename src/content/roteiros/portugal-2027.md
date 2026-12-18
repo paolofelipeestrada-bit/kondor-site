@@ -1,6 +1,6 @@
 ---
 titulo: "Portugal: Lisboa, Fátima e Porto"
-resumo: "Doze dias pela terra dos nossos avós, de Lisboa ao Porto."
+resumo: "Treze dias por Portugal, de Lisboa ao Porto, passando por Fátima."
 data: 2027-04-05
 dataFim: 2027-04-17
 duracao: "13 dias"

@@ -16,4 +16,4 @@ fotos:
   - /fotos/roteiros/galeria/peru-6.webp
 ---
 
-Montanhas coloridas, cidades coloniais e a herança dos incas.
+Os Andes, cidades coloniais e a herança dos incas.

@@ -24,13 +24,13 @@ const schema = {
   foundingDate: String(site.desde),
   address: lojas.map((l) => ({
     '@type': 'PostalAddress',
-    streetAddress: l.rua,
+    streetAddress: l.rua.replace(' · ', ', '),
     addressLocality: l.cidade,
     addressRegion: l.uf,
     postalCode: l.cep,
     addressCountry: 'BR',
   })),
-  areaServed: ['Santa Clara do Sul', 'Lajeado', 'Vale do Taquari', 'Rio Grande do Sul'],
+  areaServed: ['Santa Clara do Sul', 'Encantado', 'Lajeado', 'Vale do Taquari', 'Rio Grande do Sul'],
   sameAs: [site.instagram, site.facebook],
 };
 ---
@@ -50,7 +50,7 @@ const schema = {
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descricao} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image" content={new URL('/og.png?v=2', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <ClientRouter />

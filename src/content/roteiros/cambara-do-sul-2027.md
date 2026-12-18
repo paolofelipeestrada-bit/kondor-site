@@ -20,4 +20,4 @@ fotos:
   - /fotos/roteiros/galeria/cambara-6.webp
 ---
 
-Cambará do Sul é a capital dos cânions: paredões, cascatas e campos a perder de vista.
+Cambará do Sul é a terra dos cânions: paredões, cascatas e campos a perder de vista.

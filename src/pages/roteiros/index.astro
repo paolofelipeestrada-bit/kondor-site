@@ -7,10 +7,11 @@ import BannerVitrine from '../../components/BannerVitrine.astro';
 import { proximosRoteiros } from '../../data/roteiros';
 import { categoriasNome } from '../../data/conteudo';
 const roteiros = await proximosRoteiros();
-const categorias = Object.entries(categoriasNome);
+// Só mostra o filtro de um tipo de viagem se houver alguma saída marcada dele
+const categorias = Object.entries(categoriasNome).filter(([id]) => roteiros.some((r) => r.data.categoria === id));
 ---
-<Base titulo="Roteiros e próximas saídas" descricao="Próximas saídas da Kondor Turismo: passeios no Vale do Taquari, caminhadas, excursões em grupo e viagens, saindo de Santa Clara do Sul e Lajeado.">
-  <CabecalhoPagina eyebrow="Agenda Kondor" titulo="Próximas saídas" texto="Passeios, caminhadas, excursões e viagens saindo de Santa Clara do Sul, com passagem por Lajeado. Vagas limitadas." />
+<Base titulo="Roteiros e próximas saídas" descricao="Próximas saídas da Kondor Turismo: passeios no Vale do Taquari, excursões em grupo e viagens nacionais e internacionais.">
+  <CabecalhoPagina eyebrow="Agenda Kondor" titulo="Próximas saídas" texto="Passeios, excursões e viagens. A maioria das excursões sai de Santa Clara do Sul, com passagem por Lajeado. Vagas limitadas." />
   <section class="relative z-10 -mt-16 pb-28">
     <div class="container-k">
       {roteiros.length ? (
@@ -31,13 +32,21 @@ const categorias = Object.entries(categoriasNome);
   <script>
     document.addEventListener('astro:page-load', () => {
     const botoes = document.querySelectorAll<HTMLButtonElement>('.filtro');
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-categoria]')];
+    // Esconde o filtro de um tipo cujas saídas já passaram todas (antes de o site ser publicado de novo)
+    const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+    botoes.forEach((b) => {
+      const f = b.dataset.filtro;
+      if (f !== 'todos') b.hidden = !cards.some((c) => c.dataset.categoria === f && (c.dataset.ida ?? '') >= hoje);
+    });
     botoes.forEach((b) => b.addEventListener('click', () => {
       const f = b.dataset.filtro;
       botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      document.querySelectorAll<HTMLElement>('[data-categoria]').forEach((c) => { c.hidden = f !== 'todos' && c.dataset.categoria !== f; });
+      cards.forEach((c) => { c.hidden = f !== 'todos' && c.dataset.categoria !== f; });
     }));
     const h = location.hash.slice(1);
-    document.querySelector<HTMLButtonElement>(`.filtro[data-filtro="${h}"]`)?.click();
+    const escolhido = document.querySelector<HTMLButtonElement>(`.filtro[data-filtro="${h}"]`);
+    if (escolhido && !escolhido.hidden) escolhido.click();
     });
   </script>
 </Base>

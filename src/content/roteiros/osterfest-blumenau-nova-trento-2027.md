@@ -17,4 +17,4 @@ fotos:
   - /fotos/roteiros/galeria/osterfest-6.webp
 ---
 
-Três dias pelo Vale Europeu catarinense, no clima da Páscoa.
+Três dias entre Pomerode, Blumenau e Nova Trento, no clima da Páscoa.

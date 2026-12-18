@@ -3,7 +3,7 @@ export const site = {
   nome: 'Kondor Turismo',
   slogan: 'O amor por viajar virou Kondor.',
   descricao:
-    'Agência de viagens em Santa Clara do Sul e Encantado (RS). Passeios no Vale do Taquari, caminhadas, excursões em grupo e viagens nacionais e internacionais com guia Cadastur.',
+    'Agência de viagens com registro no Cadastur, em Santa Clara do Sul e Encantado (RS). Passeios no Vale do Taquari, caminhadas, excursões em grupo e viagens nacionais e internacionais.',
   // WhatsApp principal (confirmado com a família em 08/12/2026)
   whatsapp: '5551998403734',
   telefoneExibicao: '(51) 99840-3734',

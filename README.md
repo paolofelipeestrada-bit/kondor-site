@@ -31,7 +31,7 @@ npm run build    # gera o site final em dist/
 - [ ] Renovar os Cadastur antes de vencer: agência Santa Clara 15/04/2027 · Kondor Viagens 31/07/2027 · guia 10/10/2027
 - [ ] Fotos maiores para os roteiros que ainda usam a imagem do folheto (Bonito, Buenos Aires, Pinheira, Caldas Novas, China, Europa, Porto de Galinhas, Machadinho, Escandinávia, Curitiba, Caminhos da Imigração)
 - [ ] Fotos da Figueira Centenária (Santa Clara do Sul) e da Lagoa da Garibaldi (Encantado): sem foto no Drive, saíram do carrossel "Por onde já passamos" até chegarem
-- [ ] Hospedagem (Vercel) + domínio kondorturismo.com.br (com o Ivan)
+- [x] Hospedagem (Vercel) + domínio www.kondorturismo.com.br
 - [x] Roteiros vencidos somem sozinhos: o navegador de quem visita esconde a viagem no dia seguinte à ida (`src/scripts/validade.ts`), e a página dela vira um aviso "Essa viagem já aconteceu"
 - [ ] Reconstrução diária do site (opcional: só deixa o HTML em dia para o Google)
 - [ ] Atualização automática dos roteiros (Instagram ou painel), a decidir com a Cátia

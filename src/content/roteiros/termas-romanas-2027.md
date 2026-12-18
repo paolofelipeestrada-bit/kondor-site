@@ -18,4 +18,4 @@ fotos:
   - /fotos/roteiros/galeria/termasromanas-6.webp
 ---
 
-Dois dias para relaxar nas piscinas termais, com hospedagem e todas as refeições incluídas.
+Um fim de semana para relaxar nas piscinas termais, com hospedagem e todas as refeições incluídas.

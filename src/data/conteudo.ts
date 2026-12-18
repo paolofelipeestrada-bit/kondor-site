@@ -1,14 +1,14 @@
 export const experiencias = [
   { icone: 'onibus', titulo: 'Passeios e bate-voltas', texto: 'Um dia inteiro de passeio, perto de casa: Vale do Taquari, Serra Gaúcha, Natal Luz, parques, vinícolas e cidades históricas.', categoria: 'passeio' },
-  { icone: 'bota', titulo: 'Caminhadas e natureza', texto: 'Trilhas guiadas pelo interior, entre figueiras centenárias, cascatas e mirantes, com café colonial no final.', categoria: 'caminhada' },
+  { icone: 'bota', titulo: 'Caminhadas e natureza', texto: 'Trilhas em meio à natureza, entre rios, cascatas e mirantes.', categoria: 'caminhada' },
   { icone: 'grupo', titulo: 'Excursões em grupo', texto: 'Praia, serra e destinos especiais de ônibus, com a turma toda junta e muita história para contar na volta.', categoria: 'excursao' },
   { icone: 'aviao', titulo: 'Nacionais e internacionais', texto: 'Viagens sob medida para o Brasil e o mundo, planejadas junto com você.', categoria: 'viagem' },
 ] as const;
 
 export const diferenciais = [
-  { icone: 'escudo', titulo: 'Guia Cadastur', texto: 'Guiamento profissional, com registro no Ministério do Turismo.' },
-  { icone: 'coracao', titulo: 'Atendimento de perto', texto: 'Quem planeja a viagem é quem viaja com você. Nada de call center.' },
-  { icone: 'pin', titulo: 'Duas lojas no Vale', texto: 'Em Santa Clara do Sul e em Encantado. Passe para um café e um dedo de prosa.' },
+  { icone: 'escudo', titulo: 'Registro no Cadastur', texto: 'Agências e guia de turismo registrados no Ministério do Turismo.' },
+  { icone: 'coracao', titulo: 'Atendimento de perto', texto: 'Você fala direto com a equipe da Kondor, na loja ou no WhatsApp. Nada de call center.' },
+  { icone: 'pin', titulo: 'Duas lojas no Vale', texto: 'Em Santa Clara do Sul e em Encantado. Passe para conversar com a gente.' },
   { icone: 'check', titulo: 'Tudo organizado', texto: 'Do primeiro contato até a volta para casa, cada detalhe fica com a gente.' },
 ];
 
@@ -20,7 +20,7 @@ export const inclusos = [
   { icone: 'cama', texto: 'Hospedagem' },
 ];
 
-// Lugares que a Kondor já levou grupos (fonte: imprensa regional 2024–2025)
+// Lugares que a Kondor já levou grupos (fontes: imprensa regional 2024–2025 e fotos das viagens no Drive)
 export const lugares = [
   { nome: 'Caminhos de Pedra', local: 'Bento Gonçalves · RS', foto: '/fotos/lugares/caminhos-de-pedra.webp' },
   { nome: 'Parque Witeck', local: 'Novo Cabrais · RS', foto: '/fotos/roteiros/parque-witeck.webp' },
@@ -42,7 +42,7 @@ export const categoriasNome: Record<string, string> = {
   passeio: 'Bate-volta',
   caminhada: 'Caminhada',
   excursao: 'Excursão',
-  viagem: 'Aéreos e internacionais',
+  viagem: 'Nacionais e internacionais',
 };
 
 // Fotos reais das viagens da Kondor (pasta de fotos do Google Drive, dez/2026)

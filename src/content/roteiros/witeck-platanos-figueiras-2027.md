@@ -1,6 +1,6 @@
 ---
 titulo: "Parque Witeck, Recanto dos Plátanos e Trilha das Figueiras"
-resumo: "Um dia de natureza no Vale: jardim botânico, plátanos no outono e figueiras centenárias."
+resumo: "Um dia de natureza: o Parque Witeck, os plátanos no outono e a Trilha das Figueiras."
 data: 2027-05-22
 duracao: "Bate-volta"
 saida: "Santa Clara do Sul, com passagem por Lajeado"
@@ -16,4 +16,4 @@ fotos:
   - /fotos/roteiros/galeria/witeck-6.webp
 ---
 
-O Parque Witeck, em Novo Cabrais, tem plantas dos cinco continentes. No outono, os plátanos ficam dourados.
+O Parque Witeck, em Novo Cabrais, reúne cerca de 2.100 espécies de plantas, nativas e exóticas. No outono, os plátanos ficam dourados.
